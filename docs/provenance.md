@@ -1,0 +1,16 @@
+# Export provenance
+
+The public repo was prepared on 2026-12-15 from a separately maintained private NIFTY F&O project. It uses a fresh Git history. The private project's credentials, server configuration, datasets, logs, result artifacts and internal discussion records are not included.
+
+`provenance.json` records source-relative paths and SHA-256 hashes for the exported implementations. It contains no private filesystem paths or infrastructure addresses.
+
+| Public file | Origin | Export changes |
+| --- | --- | --- |
+| `marketlab/reader.py` | `src/paper_stream/reader.py` | Byte-identical decoder |
+| `marketlab/pricing.py` | `src/pricing.py` | Five pure price/parity/helper function bodies preserved; empirical vendor comparisons, calendar rules, IV inversion and Greeks omitted |
+| `tests/test_reader.py` | `tests/test_paper_stream_reader.py` | Import paths changed to the public package and synthetic wire helper |
+| All other files | New public showcase | Synthetic examples, product interface, portable tests and documentation |
+
+The imported decoder tests exercise the public synthetic wire subset, not the omitted production publisher/archive integration. No claim of complete production-code coverage follows from their passing.
+
+The original private project had a wider codebase. Its existence does not imply that every planned feature was implemented, accepted or operational. See the capability table in the README.

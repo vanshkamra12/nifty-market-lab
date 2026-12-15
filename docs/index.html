@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Vansh Kamra's NIFTY market-data engineering and quantitative research showcase. Explore a synthetic streaming desk and options payoff lab."
+    />
+    <meta name="theme-color" content="#152c2b" />
+    <title>NIFTY Market Lab · Vansh Kamra</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"
+        ><span class="mark">N</span><span>NIFTY <b>MARKET LAB</b></span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#workspace">Workspace</a
+        ><a href="#architecture">Architecture</a
+        ><a href="#research">Research</a>
+      </nav>
+      <a
+        class="source-link"
+        href="https://github.com/vanshkamra12/nifty-market-lab"
+        target="_blank"
+        rel="noopener"
+        >View source <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <div class="disclosure">
+      <span class="live-dot"></span><strong>SYNTHETIC DEMO</strong
+      ><span
+        >Generated quotes. No broker connection, live market feed or
+        orders.</span
+      ><span class="disclosure-right">Built by Vansh Kamra</span>
+    </div>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">
+            FINANCIAL DATA ENGINEERING / QUANTITATIVE RESEARCH
+          </p>
+          <h1>Market data.<br /><em>With the evidence attached.</em></h1>
+          <p class="hero-copy">
+            A synthetic workbench for Indian index options. Inspect the stream,
+            question the quote, and understand the payoff before trusting the
+            output.
+          </p>
+        </div>
+        <aside class="hero-note">
+          <span class="note-index">01 / THE PRINCIPLE</span>
+          <p>A missing quote<br />is <strong>not a zero.</strong></p>
+          <span>Explicit uncertainty.<br />Reproducible decisions.</span>
+        </aside>
+      </section>
+      <section
+        id="workspace"
+        class="workspace"
+        aria-label="Synthetic market workspace"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE WORKSPACE</p>
+            <h2>A desk you can take apart.</h2>
+          </div>
+          <div class="replay-controls">
+            <span id="replay-time" class="mono">SIM +00:00</span
+            ><button id="pause" type="button">Pause replay</button
+            ><button
+              id="reset"
+              type="button"
+              aria-label="Reset replay to seed 42"
+            >
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+        <div class="instrument-strip">
+          <article>
+            <span>NIFTY · SYNTHETIC SPOT</span>
+            <div id="spot" class="instrument-value">25,000.00</div>
+            <small id="spot-change">Seed 42 · deterministic path</small>
+          </article>
+          <article>
+            <span>ILLUSTRATIVE FORWARD</span>
+            <div id="forward" class="instrument-value">25,032.00</div>
+            <small>Model input, not a futures quote</small>
+          </article>
+          <article>
+            <span>MODEL VOLATILITY</span>
+            <div class="instrument-value">16.00<span class="unit">%</span></div>
+            <small>Fixed assumption, not India VIX</small>
+          </article>
+          <article>
+            <span>STREAM STATE</span>
+            <div id="stream-state" class="instrument-value good">OBSERVING</div>
+            <small id="stream-detail"
+              >In-browser simulation · no network feed</small
+            >
+          </article>
+        </div>
+        <div class="desk-grid">
+          <section class="panel chart-panel">
+            <div class="panel-heading">
+              <h3>Synthetic spot path</h3>
+              <span class="tag">NOT HISTORICAL DATA</span>
+            </div>
+            <div class="chart-meta">
+              <span><i class="line-key"></i>Generated index level</span
+              ><span class="mono">LOCAL REPLAY</span>
+            </div>
+            <svg
+              id="spot-chart"
+              viewBox="0 0 720 200"
+              role="img"
+              aria-label="Generated synthetic index path"
+            >
+              <g class="grid-lines">
+                <path d="M0 30H720M0 85H720M0 140H720M0 195H720" />
+              </g>
+              <defs>
+                <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#438a78" stop-opacity=".2" />
+                  <stop offset="100%" stop-color="#438a78" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path id="chart-area" fill="url(#area)" />
+              <path
+                id="chart-line"
+                fill="none"
+                stroke="#287360"
+                stroke-width="2.5"
+              />
+              <circle id="chart-dot" r="4" fill="#287360" />
+            </svg>
+            <div class="chart-axis">
+              <span>Window start</span
+              ><span id="chart-range">Synthetic path · seed 42</span
+              ><span>Now</span>
+            </div>
+          </section>
+          <section class="panel health-panel">
+            <div class="panel-heading">
+              <h3>Challenge the data</h3>
+              <span class="mini-index">01</span>
+            </div>
+            <p>
+              Inject a fault. Watch what the desk refuses to call a usable
+              observation.
+            </p>
+            <label for="scenario">Replay scenario</label
+            ><select id="scenario">
+              <option value="healthy">Normal observations</option>
+              <option value="missing">Missing ask</option>
+              <option value="crossed">Crossed quote</option>
+              <option value="stale">Stale quote</option>
+              <option value="gap">Sequence gap</option>
+              <option value="drop">Publisher ring drop</option>
+              <option value="reconnect">Reconnect / new epoch</option>
+            </select>
+            <div class="health-counts">
+              <div><span id="gap-count">0</span><small>Gap width</small></div>
+              <div><span id="drop-count">0</span><small>Ring drops</small></div>
+              <div><span id="epoch-count">1</span><small>Epoch</small></div>
+            </div>
+            <p class="fine-print">
+              Gap and drop counters are distinct. Neither alone proves archive
+              completeness. Thresholds are demo settings.
+            </p>
+          </section>
+        </div>
+        <section class="panel chain-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Near-the-money option chain</h3>
+              <p>
+                Model prices with generated spreads · 7 calendar days assumed
+              </p>
+            </div>
+            <span class="tag">BLACK–76 MODEL</span>
+          </div>
+          <div id="quality-banner" class="quality-banner" role="status">
+            Local quote checks only. OBSERVED does not mean executable or
+            accepted for research.
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Synthetic calls and puts with bid, ask, local age and quote
+                state
+              </caption>
+              <thead>
+                <tr>
+                  <th>Call bid</th>
+                  <th>Call ask</th>
+                  <th>State</th>
+                  <th class="strike-head">Strike</th>
+                  <th>Put bid</th>
+                  <th>Put ask</th>
+                  <th>Local age</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody id="chain"></tbody>
+            </table>
+          </div>
+          <div class="panel-footer">
+            <span>— means missing, never zero-filled.</span
+            ><span
+              >Age: simulated time since local receipt. Exchange latency is
+              unknown.</span
+            >
+          </div>
+        </section>
+        <section class="journal panel">
+          <div class="panel-heading">
+            <h3>Observation journal</h3>
+            <span class="tag">BOUNDED · LAST 6 EVENTS</span>
+          </div>
+          <div id="journal" aria-label="Recent operational observations"></div>
+        </section>
+      </section>
+      <section id="payoff" class="payoff-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE OPTIONS LAB</p>
+            <h2>
+              Understand the structure.<br />Don't mistake it for an edge.
+            </h2>
+          </div>
+          <p class="section-aside">
+            The same strikes, opposite positions.<br />At-expiry arithmetic,
+            before costs and taxes.
+          </p>
+        </div>
+        <div class="payoff-grid">
+          <div class="payoff-controls">
+            <span class="tag">EDUCATIONAL SANDBOX</span>
+            <h3>Call verticals</h3>
+            <p>
+              Buy the lower-strike call and sell the higher-strike call for a
+              bull spread. Reverse both legs for its bear counterpart.
+            </p>
+            <label for="premium"
+              >Illustrative net premium
+              <span id="premium-value" class="mono">65 points</span></label
+            ><input
+              id="premium"
+              type="range"
+              min="10"
+              max="190"
+              value="65"
+              step="5"
+            />
+            <div class="strike-pair">
+              <div><small>LOWER STRIKE</small><strong>26,000</strong></div>
+              <span>→</span>
+              <div><small>UPPER STRIKE</small><strong>26,200</strong></div>
+            </div>
+            <div class="payoff-readout">
+              <span>Bull breakeven, before costs</span
+              ><strong id="breakeven">26,065</strong>
+            </div>
+            <div class="payoff-readout">
+              <span>Bull payoff range, points</span
+              ><strong id="payoff-range">−65 to +135</strong>
+            </div>
+            <p class="fine-print">
+              Payoff bounds exclude brokerage, slippage, exercise taxes and
+              other charges. They are not all-in contractual loss guarantees. No
+              fill or profitability is simulated.
+            </p>
+          </div>
+          <div class="panel payoff-chart-panel">
+            <div class="panel-heading">
+              <h3>Expiry payoff / points</h3>
+              <div class="chart-legend">
+                <span><i class="line-key"></i>Bull call</span
+                ><span><i class="line-key bear-key"></i>Bear call</span>
+              </div>
+            </div>
+            <svg
+              id="payoff-chart"
+              viewBox="0 0 640 290"
+              role="img"
+              aria-label="Bull and bear call spread expiry payoff, before costs and taxes"
+            >
+              <g class="grid-lines">
+                <path d="M48 40H620M48 145H620M48 250H620" />
+              </g>
+              <line
+                id="payoff-zero"
+                x1="48"
+                x2="620"
+                stroke="#b5bcb6"
+                stroke-dasharray="4 5"
+              />
+              <path
+                id="bull-path"
+                fill="none"
+                stroke="#287360"
+                stroke-width="3"
+              />
+              <path
+                id="bear-path"
+                fill="none"
+                stroke="#b56642"
+                stroke-width="3"
+              />
+              <text x="48" y="280" text-anchor="start">25,800</text>
+              <text x="334" y="280" text-anchor="middle">26,100</text>
+              <text x="620" y="280" text-anchor="end">26,400</text>
+              <text x="14" y="44">+200</text>
+              <text x="14" y="254">−200</text>
+            </svg>
+            <p class="chart-note">Underlying index at expiry →</p>
+            <div class="payoff-callout">
+              <span class="callout-symbol">↔</span>
+              <p>
+                Before costs, these mirror positions sum to zero. A payoff shape
+                explains exposure; it does not predict which side will profit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="architecture">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">UNDER THE HOOD</p>
+            <h2>Separate the feed from the inference.</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/blob/main/docs/architecture.md"
+            >Read the architecture ↗</a
+          >
+        </div>
+        <div class="architecture-grid">
+          <article class="architecture-card">
+            <span class="mini-index">01 / INPUT</span>
+            <h3>Bounded stream reader</h3>
+            <p>
+              Incremental JSON frames, a HELLO handshake and explicit connection
+              epochs. Real decoder extracted from the original platform.
+            </p>
+            <code>marketlab/reader.py</code>
+          </article>
+          <article class="architecture-card">
+            <span class="mini-index">02 / VALIDATION</span>
+            <h3>Make uncertainty visible</h3>
+            <p>
+              Missing sides, crossed books, stale observations and clock
+              ambiguity stay explicit. Invalid observations produce no mid.
+            </p>
+            <code>marketlab/quality.py</code>
+          </article>
+          <article class="architecture-card">
+            <span class="mini-index">03 / EXPLANATION</span>
+            <h3>Inspectable outputs</h3>
+            <p>
+              Deterministic replay, before-cost payoff diagrams and tests of
+              mathematical invariants. No hidden signal or order path.
+            </p>
+            <code>tests/ · docs/</code>
+          </article>
+        </div>
+        <div class="boundary-note">
+          <strong>Where the browser stops</strong>
+          <p>
+            This static demo runs its own JavaScript simulation. The extracted
+            Python decoder runs in the CLI and tests; it is not secretly
+            powering this webpage. Production broker, news and archive
+            connectors remain private and disconnected here.
+          </p>
+        </div>
+      </section>
+      <section id="research" class="research-section">
+        <div>
+          <p class="eyebrow">RESEARCH, WITHOUT THE SALES PITCH</p>
+          <h2>A null result<br />is still a result.</h2>
+          <p>
+            The original project studied call spreads across market states and
+            the value of adding a put hedge. Its records do not establish an
+            executable trading edge.
+          </p>
+          <a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/blob/main/docs/research.md"
+            >Explore the case studies ↗</a
+          >
+        </div>
+        <div class="research-notes">
+          <article>
+            <span class="research-label">CASE STUDY 01</span>
+            <h3>Call spreads across regimes</h3>
+            <p>
+              Point-in-time state definitions, coverage checks, prior exposure
+              and the limits of small samples.
+            </p>
+            <span class="outcome">Historical finding: insufficient power</span>
+          </article>
+          <article>
+            <span class="research-label">CASE STUDY 02</span>
+            <h3>Call buying with a put hedge</h3>
+            <p>
+              Separate a hedge's own contribution from simply moving budget out
+              of the original position.
+            </p>
+            <span class="outcome">Historical finding: no edge found</span>
+          </article>
+        </div>
+      </section>
+      <section class="run-section">
+        <div>
+          <p class="eyebrow">TAKE IT FURTHER</p>
+          <h2>Run it. Break it. Read the tests.</h2>
+          <p>No credentials. No market-data download. Python 3.12+.</p>
+        </div>
+        <pre><code>git clone https://github.com/vanshkamra12/nifty-market-lab.git
+cd nifty-market-lab
+python -m marketlab --steps 12</code></pre>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <strong>Vansh Kamra</strong
+        ><span
+          >Financial data engineering · Quant research · AI-assisted
+          development</span
+        >
+      </div>
+      <a href="https://github.com/vanshkamra12/nifty-market-lab"
+        >Source, methods & limitations ↗</a
+      ><small
+        >Educational portfolio. Synthetic demo. No investment advice, trained ML
+        model or automated trading claim.</small
+      >
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nifty-market-lab"
+version = "1.0.0"
+description = "Synthetic market-stream demo and extracted NIFTY research engineering components"
+requires-python = ">=3.12"
+dependencies = []
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Vansh Kamra"}]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+marketlab = "marketlab.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["marketlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

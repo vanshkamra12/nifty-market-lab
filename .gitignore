@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.parquet
+*.db
+*.sqlite*
+node_modules/
+artifacts/

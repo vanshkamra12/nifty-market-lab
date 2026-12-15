@@ -1,0 +1,25 @@
+{
+  "source_project": "Private NIFTY F&O research platform",
+  "export_date": "2026-12-15",
+  "files": [
+    {
+      "source": "src/paper_stream/reader.py",
+      "public": "marketlab/reader.py",
+      "source_sha256": "5a9700edfee720d87604381934d9bfde484596130c43ec8f06e71e8db1bd1544",
+      "public_sha256": "5a9700edfee720d87604381934d9bfde484596130c43ec8f06e71e8db1bd1544",
+      "change": "Byte-identical portable decoder; no sockets or broker clients."
+    },
+    {
+      "source": "src/pricing.py",
+      "public": "marketlab/pricing.py",
+      "source_sha256": "9934f85091f50aab1b604bb2d5b9dcbd8f1f46258be852c6d9dfd3f712bcfa29",
+      "public_sha256": "43ac8f77973521ba7bacff3eef0f30586ee5d0e98bd3fa4a1f6a8aa0132a04f3",
+      "change": "Selected five pure functions, unchanged bodies; removed empirical claims, calendar helper, IV and Greeks."
+    },
+    {
+      "source": "tests/test_paper_stream_reader.py",
+      "public": "tests/test_reader.py",
+      "change": "Import paths adapted to portable package and explicit synthetic wire helper."
+    }
+  ]
+}
