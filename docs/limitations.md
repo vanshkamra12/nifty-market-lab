@@ -27,6 +27,6 @@ All payoff figures exclude brokerage, taxes, settlement/exercise charges, slippa
 This is an independent public demo. Private infrastructure availability is neither required nor claimed. A running demo does not imply that the original recorder, news service, backups or paper-trading platform are healthy or complete.
 
 
-The extracted Python pricing helpers state, but do not enforce, their finite positive input preconditions. Browser pricing rejects invalid inputs separately. The CLI generates immediate observations with age fixed at zero; stale/clock-unknown demonstrations are available in the browser and unit tests, not that generator.
+The public Python and browser pricing helpers enforce explicit numerical domains: forward/strike [1e-6,1e9], volatility zero or [1e-6,5], time zero or [1e-8,30] years and rate [-0.5,0.5]. Unsupported inputs fail explicitly. These are software contracts, not exchange or investment rules. The CLI generates immediate observations with age fixed at zero; stale/clock-unknown demonstrations are available in the browser and unit tests, not that generator.
 
-The scenario dropdown models one active quote fault at a time. Gap, drop and reconnect choices are one-time events; switch to another choice before injecting the same event again. Switching scenarios replaces any active quote fault.
+The selector controls one persistent quote fault. Separate repeatable buttons inject gaps, drops and connection epochs. Reconnect invalidates prior quotes and waits for an explicit fresh-batch action; it does not silently clear the selected fault.

@@ -9,7 +9,7 @@
 
 ### [Open the interactive demo →](https://vanshkamra12.github.io/nifty-market-lab/)
 
-A public, self-contained showcase of components from my private NIFTY F&O research platform. It combines a real extracted stream decoder with a new synthetic market workspace, quote-quality checks and an options payoff sandbox. No account, token or market-data subscription is needed.
+A public, self-contained showcase of components from my private NIFTY F&O research platform. It combines a hardened stream decoder derived from the original project with a new synthetic market workspace, quote-quality checks and an options payoff sandbox. No account, token or market-data subscription is needed.
 
 ![Synthetic market workspace: generated index path, quote-quality scenarios and option chain](docs/assets/workspace.jpg)
 
@@ -37,7 +37,7 @@ This project makes those distinctions inspectable rather than hiding them behind
 - **Inject faults.** Remove an ask, cross a quote, increase its simulated age, inject a sequence gap, add publisher drops or start a new connection epoch.
 - **Inspect the boundary.** Missing or invalid quotes do not produce a mid. Past stream gaps stay visible until reset.
 - **Explore call spreads.** Adjust the net premium and compare mirrored bull/bear expiry payoffs. All values are before costs and taxes; no trading performance is implied.
-- **Run the extracted Python core.** Test fragmented input, bounded buffers, bad handshakes, sequence ordering, callback faults and truncated EOF.
+- **Run the derived Python core.** Test fragmented input, bounded buffers, bad handshakes, sequence ordering, callback faults and truncated EOF.
 
 The browser is a **standalone JavaScript simulation**. It does not invoke the Python decoder or connect to the private production system. The CLI exercises that decoder with synthetic frames.
 
@@ -107,8 +107,8 @@ This is **not a trained ML system**. AI coding assistants supported implementati
 
 | Component | Status in this repository |
 | --- | --- |
-| Frame decoder | Extracted implementation, synthetic tests included |
-| Black–76 price helpers | Extracted pure functions, synthetic invariant tests |
+| Frame decoder | Derived and hardened implementation, synthetic tests included |
+| Black–76 price helpers | Derived functions with explicit numeric contracts and invariant tests |
 | Quote checks and CLI | New portable showcase implementation |
 | Browser workspace | New synthetic simulation, not a real feed |
 | Historical studies | Case-study summaries only; private artifacts not exported |

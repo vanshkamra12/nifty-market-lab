@@ -157,10 +157,16 @@
               <option value="missing">Missing ask</option>
               <option value="crossed">Crossed quote</option>
               <option value="stale">Stale quote</option>
-              <option value="gap">Sequence gap</option>
-              <option value="drop">Publisher ring drop</option>
-              <option value="reconnect">Reconnect / new epoch</option>
+              <option value="clock">Unknown local clock</option>
             </select>
+            <div class="stream-actions" aria-label="Repeatable stream events">
+              <button id="inject-gap" type="button">Inject gap</button
+              ><button id="inject-drop" type="button">Inject drops</button
+              ><button id="reconnect" type="button">Reconnect</button
+              ><button id="resume-epoch" type="button" hidden>
+                Receive fresh quotes
+              </button>
+            </div>
             <div class="health-counts">
               <div><span id="gap-count">0</span><small>Gap width</small></div>
               <div><span id="drop-count">0</span><small>Ring drops</small></div>
@@ -214,6 +220,31 @@
               unknown.</span
             >
           </div>
+        </section>
+        <section
+          class="panel observation-panel"
+          aria-label="ATM call decision inspector"
+        >
+          <div class="panel-heading">
+            <h3>Why this observation?</h3>
+            <span class="tag">ATM CALL · LOCAL CHECKS</span>
+          </div>
+          <div class="observation-grid">
+            <div><small>BID</small><strong id="observation-bid">—</strong></div>
+            <div><small>ASK</small><strong id="observation-ask">—</strong></div>
+            <div>
+              <small>LOCAL AGE</small><strong id="observation-age">—</strong>
+            </div>
+            <div>
+              <small>COMPUTED MID</small><strong id="observation-mid">—</strong>
+            </div>
+            <div>
+              <small>STATE</small><strong id="observation-state">—</strong>
+            </div>
+          </div>
+          <p id="observation-reason" class="observation-reason" role="status">
+            Local checks only.
+          </p>
         </section>
         <section class="journal panel">
           <div class="panel-heading">

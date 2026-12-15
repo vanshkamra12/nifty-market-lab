@@ -2,7 +2,7 @@
   --paper: #f5f5ef;
   --white: #fff;
   --ink: #182f2d;
-  --muted: #687471;
+  --muted: #53635b;
   --line: #dde2d9;
   --green: #287360;
   --mint: #e8f1e9;
@@ -191,7 +191,7 @@ h3 {
 .mini-index {
   font-family: ui-monospace, monospace;
   font-size: 10px;
-  color: #77817a;
+  color: #53635b;
   letter-spacing: 0.06em;
 }
 .hero-note p {
@@ -255,7 +255,7 @@ pre {
   border-right: 0;
 }
 .instrument-strip article > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.11em;
   color: var(--muted);
   font-weight: 650;
@@ -305,7 +305,7 @@ pre {
   gap: 12px;
 }
 .tag {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   padding: 4px 7px;
   border: 1px solid var(--line);
@@ -316,7 +316,7 @@ pre {
 .chart-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 11px;
   padding: 0 23px;
   color: var(--muted);
 }
@@ -345,8 +345,8 @@ pre {
   display: flex;
   justify-content: space-between;
   font-family: ui-monospace, monospace;
-  font-size: 8px;
-  color: #7c847e;
+  font-size: 11px;
+  color: #53635b;
   padding: 3px 22px 17px;
 }
 .health-panel .panel-heading {
@@ -395,7 +395,7 @@ pre {
   font-size: 20px;
 }
 .health-counts small {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .fine-print {
@@ -434,9 +434,9 @@ table {
   white-space: nowrap;
 }
 th {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  color: #748073;
+  color: #52634f;
   text-align: right;
   padding: 11px 20px;
   border-bottom: 1px solid var(--line);
@@ -470,7 +470,7 @@ tr:last-child td {
 }
 .state {
   font-family: ui-monospace, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   color: #3b7862;
 }
@@ -483,7 +483,7 @@ tr:last-child td {
   justify-content: space-between;
   gap: 20px;
   border-top: 1px solid var(--line);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .journal {
@@ -506,7 +506,7 @@ tr:last-child td {
 }
 .journal-row time {
   font-family: ui-monospace, monospace;
-  color: #849080;
+  color: #53635b;
 }
 .journal-row b {
   font-family: ui-monospace, monospace;
@@ -570,7 +570,7 @@ tr:last-child td {
   flex-direction: column;
 }
 .strike-pair small {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -596,7 +596,7 @@ tr:last-child td {
 .chart-legend {
   display: flex;
   gap: 18px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 #payoff-chart {
@@ -606,13 +606,13 @@ tr:last-child td {
   margin-top: 8px;
 }
 svg text {
-  fill: #7b857b;
+  fill: #53635b;
   font-family: ui-monospace, monospace;
   font-size: 10px;
 }
 .chart-note {
   text-align: center;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   margin: 2px 0 22px;
 }
@@ -713,7 +713,7 @@ svg text {
   border-bottom: 1px solid var(--line);
 }
 .research-label {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
@@ -727,7 +727,7 @@ svg text {
   margin: 6px 0 12px;
 }
 .outcome {
-  font-size: 9px;
+  font-size: 11px;
   background: #e9eee4;
   color: #536c53;
   padding: 5px 8px;
@@ -787,8 +787,8 @@ footer a {
 }
 footer small {
   flex-basis: 100%;
-  font-size: 9px;
-  color: #7b857a;
+  font-size: 11px;
+  color: #53635b;
   border-top: 1px solid var(--line);
   padding-top: 19px;
   margin-top: 4px;
@@ -868,7 +868,7 @@ footer small {
     padding: 16px;
   }
   .tag {
-    font-size: 7px;
+    font-size: 11px;
   }
   td,
   th {
@@ -900,12 +900,12 @@ footer small {
   }
   .disclosure {
     padding: 9px 19px;
-    font-size: 9px;
+    font-size: 11px;
     gap: 8px;
     align-items: flex-start;
   }
   .disclosure strong {
-    font-size: 8px;
+    font-size: 11px;
   }
   .disclosure .live-dot {
     margin-top: 4px;
@@ -923,7 +923,7 @@ footer small {
     display: none;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.1em;
   }
   h1 {
@@ -962,10 +962,10 @@ footer small {
     border-bottom: 1px solid var(--line);
   }
   .instrument-strip article > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .instrument-strip small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .instrument-value {
     font-size: 24px;
@@ -981,7 +981,7 @@ footer small {
     font-size: 11px;
   }
   .health-panel .fine-print {
-    font-size: 9px !important;
+    font-size: 11px !important;
   }
   .health-counts {
     margin-bottom: 12px;
@@ -993,31 +993,31 @@ footer small {
     font-size: 12px;
   }
   .chain-panel .panel-heading p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .chain-panel .tag {
-    font-size: 6px;
+    font-size: 11px;
   }
   .quality-banner {
     padding: 8px 16px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .panel-footer {
     flex-direction: column;
     gap: 4px;
-    font-size: 8px;
+    font-size: 11px;
     padding: 10px 16px;
   }
   .journal-row {
     grid-template-columns: 51px 90px 1fr;
     gap: 6px;
-    font-size: 9px;
+    font-size: 11px;
   }
   #journal {
     padding: 0 16px 12px;
   }
   .journal .tag {
-    font-size: 6px;
+    font-size: 11px;
   }
   .payoff-section {
     padding: 43px 0;
@@ -1060,7 +1060,7 @@ footer small {
     font-size: 22px;
   }
   .run-section pre {
-    font-size: 9px;
+    font-size: 11px;
     padding: 12px;
   }
   footer {
@@ -1071,11 +1071,88 @@ footer small {
     gap: 6px;
   }
   footer span {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.stream-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 22px 0;
+}
+.stream-actions button {
+  font-size: 11px;
+  padding: 6px 8px;
+}
+.stream-actions [hidden] {
+  display: none;
+}
+.observation-panel {
+  margin-top: 15px;
+}
+.observation-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 0 22px 18px;
+}
+.observation-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.observation-grid small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.observation-grid strong {
+  font:
+    500 17px ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.observation-reason {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 12px 22px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 620px) {
+  .observation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 16px 16px;
+  }
+  .observation-reason {
+    padding: 12px 16px;
+  }
+  .health-counts {
+    margin-top: 16px;
+  }
+  .panel-heading {
+    flex-wrap: wrap;
+  }
+  .chart-axis {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .disclosure {
+    flex-wrap: wrap;
+  }
+  .brand {
+    letter-spacing: 0.04em;
+  }
+  .desk-grid .panel {
+    min-width: 0;
+  }
+  .chart-legend {
+    flex-wrap: wrap;
   }
 }

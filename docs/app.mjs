@@ -83,6 +83,7 @@ function render() {
   $("gap-count").textContent = gaps;
   $("drop-count").textContent = drops;
   $("epoch-count").textContent = epoch;
+  $("resume-epoch").hidden = !waiting;
   const stream = streamVerdict(gaps, drops, waiting);
   $("stream-state").textContent = stream;
   $("stream-state").className =
@@ -106,12 +107,36 @@ function render() {
     if (strike === atm && scenario === "missing") ca = null;
     if (strike === atm && scenario === "crossed") [cb, ca] = [ca, cb];
     if (strike === atm && scenario === "stale") age = 3.5;
+    if (strike === atm && scenario === "clock") age = null;
     if (waiting) cb = ca = pb = pa = null;
-    const callState = quoteCheck(cb, ca, age).state,
+    const callResult = quoteCheck(cb, ca, age),
+      callState = callResult.state,
       putState = quoteCheck(pb, pa, age).state;
+    if (strike === atm) {
+      $("observation-bid").textContent = number(cb);
+      $("observation-ask").textContent = number(ca);
+      $("observation-age").textContent = Number.isFinite(age)
+        ? `${Number.isFinite(age) ? age.toFixed(1) + "s" : "UNKNOWN"}`
+        : "UNKNOWN";
+      $("observation-mid").textContent = number(callResult.mid);
+      $("observation-state").textContent = callState;
+      const reason = {
+        OBSERVED:
+          "Two positive ordered quote sides, within the illustrative 2.0-second local age limit. Mid is an observation, never a fill.",
+        MISSING_SIDE:
+          "A quote side is missing. A mid is unavailable; no zero-fill or carry-forward.",
+        CROSSED: "Bid exceeds ask. A mid is unavailable.",
+        STALE:
+          "Local age exceeds the illustrative 2.0-second limit. A mid is unavailable.",
+        CLOCK_UNKNOWN: "Local age cannot be established. A mid is unavailable.",
+        INVALID: "A quote side is invalid. A mid is unavailable.",
+      }[callState];
+      if ($("observation-reason").textContent !== reason)
+        $("observation-reason").textContent = reason;
+    }
     warning ||= callState !== "OBSERVED" || putState !== "OBSERVED";
     rows.push(
-      `<tr class="${strike === atm ? "atm" : ""}"><td>${number(cb)}</td><td>${number(ca)}</td><td><span class="state ${callState === "OBSERVED" ? "" : "issue"}">${callState}</span></td><td class="strike">${strike.toLocaleString("en-IN")}</td><td>${number(pb)}</td><td>${number(pa)}</td><td>${age.toFixed(1)}s</td><td><span class="state ${putState === "OBSERVED" ? "" : "issue"}">${putState}</span></td></tr>`,
+      `<tr class="${strike === atm ? "atm" : ""}"><td>${number(cb)}</td><td>${number(ca)}</td><td><span class="state ${callState === "OBSERVED" ? "" : "issue"}">${callState}</span></td><td class="strike">${strike.toLocaleString("en-IN")}</td><td>${number(pb)}</td><td>${number(pa)}</td><td>${Number.isFinite(age) ? age.toFixed(1) + "s" : "UNKNOWN"}</td><td><span class="state ${putState === "OBSERVED" ? "" : "issue"}">${putState}</span></td></tr>`,
     );
   }
   $("chain").innerHTML = rows.join("");
@@ -128,18 +153,11 @@ function render() {
   chart();
 }
 function tick() {
-  if (paused) return;
+  if (paused || waiting) return;
   ticks += 1;
   spot += (random() - 0.5) * 8;
   path.push(spot);
   if (path.length > 180) path.shift();
-  if (waiting) {
-    waiting = false;
-    log(
-      "OBSERVED",
-      "First generated quote batch in the new epoch. No old quote carried forward.",
-    );
-  }
   if (ticks % 10 === 0)
     log(
       "CHECKPOINT",
@@ -155,37 +173,44 @@ $("pause").addEventListener("click", () => {
 $("reset").addEventListener("click", reset);
 $("scenario").addEventListener("change", (event) => {
   scenario = event.target.value;
-  if (scenario === "gap") {
-    gaps += 2;
-    log(
-      "SEQUENCE_GAP",
-      "Injected gap width +2. Publisher ring-drop counter is unchanged.",
-    );
-  } else if (scenario === "drop") {
-    drops += 3;
-    log(
-      "RING_DROP",
-      "Injected publisher drops +3. No sequence gap is required.",
-    );
-  } else if (scenario === "reconnect") {
-    epoch += 1;
-    waiting = true;
-    log(
-      "NEW_EPOCH",
-      "Prior quote cache invalidated. Waiting for fresh observations.",
-    );
-  } else
-    log(
-      scenario === "healthy" ? "OBSERVED" : "QUOTE_ISSUE",
-      {
-        healthy:
-          "Normal quote generation restored. Past integrity counters remain visible.",
-        missing: "ATM call ask removed. No valid mid is constructed.",
-        crossed: "ATM call bid exceeds ask. No valid mid is constructed.",
-        stale:
-          "ATM observation age exceeds the illustrative two-second threshold.",
-      }[scenario],
-    );
+  log(
+    scenario === "healthy" ? "OBSERVED" : "QUOTE_ISSUE",
+    {
+      healthy:
+        "Normal quote generation restored. Historical gap/drop counters persist.",
+      missing: "ATM call ask removed; mid unavailable.",
+      crossed: "ATM call bid exceeds ask; mid unavailable.",
+      stale: "ATM local quote age exceeds the 2.0-second demo threshold.",
+      clock: "ATM local receipt age cannot be established; mid unavailable.",
+    }[scenario],
+  );
+  render();
+});
+$("inject-gap").addEventListener("click", () => {
+  gaps += 2;
+  log("SEQUENCE_GAP", "Injected gap width +2. Publisher drops unchanged.");
+  render();
+});
+$("inject-drop").addEventListener("click", () => {
+  drops += 3;
+  log("RING_DROP", "Injected publisher drops +3. Sequence gaps unchanged.");
+  render();
+});
+$("reconnect").addEventListener("click", () => {
+  epoch += 1;
+  waiting = true;
+  log(
+    "NEW_EPOCH",
+    "Previous quotes invalidated. Click Receive fresh quotes when ready.",
+  );
+  render();
+});
+$("resume-epoch").addEventListener("click", () => {
+  waiting = false;
+  log(
+    "OBSERVED",
+    "First fresh generated batch in this epoch; selected quote fault remains explicit.",
+  );
   render();
 });
 function drawPayoff() {

@@ -6,8 +6,8 @@ The public repo was prepared on 2026-12-15 from a separately maintained private 
 
 | Public file | Origin | Export changes |
 | --- | --- | --- |
-| `marketlab/reader.py` | `src/paper_stream/reader.py` | Byte-identical decoder |
-| `marketlab/pricing.py` | `src/pricing.py` | Five pure price/parity/helper function bodies preserved; empirical vendor comparisons, calendar rules, IV inversion and Greeks omitted |
+| `marketlab/reader.py` | `src/paper_stream/reader.py` | Derived decoder; public hardening rejects negative quantities and normalises JSON recursion faults |
+| `marketlab/pricing.py` | `src/pricing.py` | Derived price/parity helpers with explicit supported domains, stable log differences and analytic bounds; empirical comparisons, calendars, IV inversion and Greeks omitted |
 | `tests/test_reader.py` | `tests/test_paper_stream_reader.py` | Import paths changed to the public package and synthetic wire helper |
 | All other files | New public showcase | Synthetic examples, product interface, portable tests and documentation |
 

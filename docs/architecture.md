@@ -4,7 +4,7 @@ This repository is a selected public export, not a clone of the private deployme
 
 ## Two independently runnable paths
 
-**Python:** `python -m marketlab` generates deterministic synthetic NDJSON, feeds it through the extracted `FramePump`, applies local quote checks and prints labelled observations. The public wire helper defines only a demo subset of the bus fields. No socket or broker is opened.
+**Python:** `python -m marketlab` generates deterministic synthetic NDJSON, feeds it through the derived `FramePump`, applies local quote checks and prints labelled observations. The public wire helper defines only a demo subset of the bus fields. No socket or broker is opened.
 
 **Browser:** a static page uses its own seeded JavaScript generator and approximate Black–76 implementation. It illustrates an option chain, faults and payoff geometry. It does not execute the Python parser. Python and browser random sequences are different algorithms; the seed guarantees reproducibility within each implementation, not identical paths across them.
 
@@ -40,9 +40,9 @@ The browser preserves the distinction between sequence gaps and publisher ring d
 The source project includes broker ingestion, recording/compaction, quality audits, news integration and a research registry. Those systems motivate this showcase. Their operational status, connection details, private payloads and internal review history are not published. The original full-day paper-trading goal remains separate and is not represented as completed here.
 
 
-### Preserved decoder caveat
+### Decoder contract
 
-Deeply nested JSON may raise `RecursionError` instead of `StreamProtocolError`. The extracted implementation still marks the pump faulted and stops decoding, but callers must not assume all malformed input raises one exception class. A synthetic regression test records this behaviour; this export does not silently patch the original decoder. The observed-frame dataclass is frozen, but its `body` dictionary is mutable.
+The public decoder now normalises JSON recursion faults to `StreamProtocolError` and flags negative quantities as local data issues. Regression tests preserve fail-closed behaviour. These are documented public hardening changes; the original private project remains untouched. The observed-frame dataclass is frozen, but its `body` dictionary is mutable.
 
 ### Hosting
 
