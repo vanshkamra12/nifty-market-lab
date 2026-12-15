@@ -1,0 +1,55 @@
+{
+  "id": "stream-risk-v1",
+  "status": "frozen-before-generation-and-evaluation",
+  "purpose": "Synthetic educational future stream-disruption experiment; no market prediction or deployment claim",
+  "session_seconds": 600,
+  "decision_stride_seconds": 10,
+  "lookback_seconds": 60,
+  "horizon_seconds": 30,
+  "clear_history_seconds": 30,
+  "splits": {
+    "train": {"count": 48, "first_seed": 1000},
+    "validation": {"count": 16, "first_seed": 2000},
+    "test": {"count": 16, "first_seed": 3000},
+    "stress": {"count": 16, "first_seed": 4000}
+  },
+  "generator": {
+    "base_arrival_rate": 5.0,
+    "burst_arrival_rate": 14.0,
+    "burst_start_probability_per_second": 0.014,
+    "burst_end_probability_per_second": 0.04,
+    "normal_capacity_range_inclusive": [7, 10],
+    "stress_capacity_range_inclusive": [5, 7],
+    "pending_buffer_size": 32,
+    "independent_subscriber_loss_probability": 0.002,
+    "normal_sudden_outage_probability_per_second": 0.0005,
+    "stress_sudden_outage_probability_per_second": 0.003,
+    "outage_seconds": 3,
+    "quote_fault_probability": 0.02,
+    "stress_burst_start_probability_per_second": 0.021,
+    "notes": "Poisson arrivals enter a FIFO; capacity serves queued ticks; overflow is publisher loss before sequence assignment; independent downstream losses create sequence gaps. Latent burst state and queue contents are never features. A stats frame is delivered each second."
+  },
+  "target": "For decisions t with no observed sequence-gap or publisher-drop increment in (t-30,t], y=1 iff one occurs in (t,t+30]. Complete 60-second history and 30-second future required. Target timestamps are local observation times, not hidden loss times.",
+  "features": [
+    "event_rate_10", "event_rate_30", "event_rate_60",
+    "interarrival_std_10", "interarrival_std_30", "interarrival_std_60",
+    "quote_age_mean_10", "quote_age_mean_30", "quote_age_mean_60",
+    "quote_age_p90_10", "quote_age_p90_30", "quote_age_p90_60",
+    "bad_quote_fraction_30", "gap_count_60", "publisher_drop_count_60"
+  ],
+  "preprocessing": "Training-only median imputation with explicit missing indicators for all 15 features, then training-only standardisation. Session/seed/split/decision time and latent state excluded.",
+  "models": {
+    "prevalence": "constant training-label mean",
+    "age_rule": "clip(quote_age_mean_10 / 4, 0, 1); missing age maps to 0",
+    "logistic": {"C": 1.0, "solver": "lbfgs", "max_iter": 1000, "random_state": 42},
+    "mlp": {"hidden_layer_sizes": [32, 16], "activation": "relu", "solver": "adam", "alpha": 0.001, "learning_rate_init": 0.001, "max_iter": 300, "early_stopping": false, "random_state": 42},
+    "shuffled_logistic": "Same logistic configuration, training labels permuted once with seed 9081; unchanged held-out labels"
+  },
+  "selection": "No hyperparameter search. Select each alert threshold using validation only: maximise episode-onset recall subject to <=6 false alerts/session-hour; tie-break lower false alert rate then higher threshold. Candidate thresholds are unique validation scores plus a no-alert threshold greater than 1.",
+  "alerts": "Process eligible decisions chronologically, issue at score >= threshold and suppress later alerts for 60 seconds. A correct alert has an episode onset in (t,t+30]; otherwise false. Episodes start at disruption observations separated from the preceding disruption by >30 seconds. Recall denominator includes only episode onsets with at least one eligible decision in the preceding 30 seconds. Count each recalled episode once.",
+  "metrics": ["average_precision", "prevalence", "brier_score", "false_alerts_per_session_hour", "eligible_episode_onset_recall", "alert_precision", "median_correct_alert_lead_seconds"],
+  "uncertainty": {"bootstrap_unit": "whole session", "replicates": 500, "seed": 20261215, "interval": "percentile 95%; undefined resamples omitted and reported"},
+  "controls": ["Post-decision observation mutation cannot change features", "Session-disjoint split assertion", "Training-only preprocessing", "Shuffled-training-label logistic control", "Transparent JSON inference agrees with fitted model", "No feature state crosses sessions or epochs"],
+  "artifacts": ["spec.json", "dataset.csv.gz", "sessions.json", "models.json", "predictions.csv.gz", "results.json", "environment.json", "manifest.json", "docs/ml-results.json"],
+  "evaluation_policy": "Generate the declared dataset once after spec review. Fit fixed configurations once. Evaluate test and stress after threshold selection; retain all results, warnings and failures. No performance-based regeneration or model changes. No real data, APIs, network calls, trading claims or private artifacts."
+}
