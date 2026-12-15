@@ -21,27 +21,40 @@ function cdf(x) {
 export function black76(forward, strike, sigma, time, call, rate = 0.065) {
   if (
     ![forward, strike, sigma, time, rate].every(Number.isFinite) ||
-    forward <= 0 ||
-    strike <= 0 ||
-    sigma < 0 ||
-    time < 0
+    typeof call !== "boolean"
   )
     throw new Error("Invalid pricing input");
-  const discount = Math.exp(-rate * time);
-  if (time === 0 || sigma === 0)
-    return discount * Math.max(call ? forward - strike : strike - forward, 0);
+  if (
+    forward < 1e-6 ||
+    forward > 1e9 ||
+    strike < 1e-6 ||
+    strike > 1e9 ||
+    !(sigma === 0 || (sigma >= 1e-6 && sigma <= 5)) ||
+    !(time === 0 || (time >= 1e-8 && time <= 30)) ||
+    rate < -0.5 ||
+    rate > 0.5
+  )
+    throw new Error("Outside supported numerical domain");
+  const discount = Math.exp(-rate * time),
+    intrinsic =
+      discount * Math.max(call ? forward - strike : strike - forward, 0);
+  if (time === 0 || sigma === 0) return intrinsic;
   const vol = sigma * Math.sqrt(time),
-    d1 = (Math.log(forward / strike) + 0.5 * sigma * sigma * time) / vol,
+    d1 = (Math.log(forward) - Math.log(strike)) / vol + 0.5 * vol,
     d2 = d1 - vol;
-  return Math.max(
-    0,
+  const price =
     discount *
-      (call
-        ? forward * cdf(d1) - strike * cdf(d2)
-        : strike * cdf(-d2) - forward * cdf(-d1)),
+    (call
+      ? forward * cdf(d1) - strike * cdf(d2)
+      : strike * cdf(-d2) - forward * cdf(-d1));
+  return Math.min(
+    discount * (call ? forward : strike),
+    Math.max(intrinsic, price),
   );
 }
 export function quoteCheck(bid, ask, age, staleAfter = 2) {
+  if (!Number.isFinite(staleAfter) || staleAfter < 0)
+    throw new Error("Invalid stale threshold");
   if (!Number.isFinite(age) || age < 0)
     return { state: "CLOCK_UNKNOWN", mid: null };
   if (age > staleAfter) return { state: "STALE", mid: null };
@@ -61,7 +74,7 @@ export function vertical(spot, low, high, premium, bull = true) {
     premium > high - low
   )
     throw new Error("Invalid spread");
-  const payoff = Math.max(spot - low, 0) - Math.max(spot - high, 0) - premium;
+  const payoff = Math.min(Math.max(spot - low, 0), high - low) - premium;
   return bull ? payoff : -payoff;
 }
 export function streamVerdict(gaps, drops, pending = false) {

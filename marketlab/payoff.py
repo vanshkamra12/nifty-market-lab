@@ -11,5 +11,7 @@ def call_vertical(spot: float, low: float, high: float, premium: float,
         raise ValueError("inputs must be finite numbers")
     if spot < 0 or low <= 0 or high <= low or not 0 <= premium <= high - low:
         raise ValueError("invalid spread geometry or premium")
-    bull_value = max(spot - low, 0) - max(spot - high, 0) - premium
+    # Saturate before subtracting: large intrinsic legs lose their strike gap
+    # to floating-point cancellation when evaluated separately.
+    bull_value = min(max(spot - low, 0), high - low) - premium
     return bull_value if bull else -bull_value

@@ -22,6 +22,8 @@ def finite(value: object) -> bool:
 def check_quote(bid: object, ask: object, age: object, *,
                 stale_after: float = 2.0) -> QuoteCheck:
     """Age is a local, monotonic elapsed time in seconds, not exchange latency."""
+    if not finite(stale_after) or stale_after < 0:
+        raise ValueError("stale_after must be a finite nonnegative number")
     if not finite(age) or age < 0:
         return QuoteCheck("CLOCK_UNKNOWN")
     if age > stale_after:
