@@ -35,7 +35,7 @@ def replay(steps: int = 12, seed: int = 42) -> list[dict]:
             ask = None
         elif seq % 5 == 0:
             bid, ask = ask, bid
-        body = tick_frame(seq, {"canonical": "SYNTH_NIFTY_CALL", "recv_ts": start + seq,
+        body = tick_frame(seq, {"canonical": "SYNTH_NIFTY_CALL", "recv_ts": int((start + seq) * 1000),
                                 "ltp": mid, "bid": bid, "ask": ask,
                                 "bid_qty": 10, "ask_qty": 10})
         pump.feed(encode(body), receive, received_wall=start + seq,
@@ -48,10 +48,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--scenario", choices=["basic", "resilience", "fragmented", "truncated"], default="basic")
     args = parser.parse_args()
     if not 1 <= args.steps <= 100_000:
         parser.error("steps must be between 1 and 100000")
-    for record in replay(args.steps, args.seed):
+    from marketlab.scenarios import scenario
+    rows = replay(args.steps, args.seed) if args.scenario == "basic" else scenario(args.scenario)
+    for record in rows:
         print(json.dumps(record, allow_nan=False))
 
 

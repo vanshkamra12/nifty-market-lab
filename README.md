@@ -1,57 +1,60 @@
 # NIFTY Market Lab
 
-**Market-data engineering and options research, with uncertainty made visible.**
+**Financial data engineering, synthetic ML evaluation, and inspectable model risk.**
 
 [![Tests](https://github.com/vanshkamra12/nifty-market-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/vanshkamra12/nifty-market-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)
-![Demo](https://img.shields.io/badge/demo-synthetic%20only-287360)
+![Data](https://img.shields.io/badge/data-synthetic%20only-287360)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-### [Open the interactive demo →](https://vanshkamra12.github.io/nifty-market-lab/)
+### [Try the interactive demo →](https://vanshkamra.me/nifty-market-lab/)
 
-A public, self-contained showcase of components from my private NIFTY F&O research platform. It combines a real extracted stream decoder with a new synthetic market workspace, quote-quality checks and an options payoff sandbox. No account, token or market-data subscription is needed.
+An independently runnable public showcase derived from my private NIFTY F&O project. Explore a streaming market workspace, inspect why a quote is rejected, run a real parser-driven fault replay, and examine a frozen ML experiment with logistic regression and a small neural network. No broker account or private data is needed.
 
-![Synthetic market workspace: generated index path, quote-quality scenarios and option chain](docs/assets/workspace.jpg)
+![Synthetic workspace with explicit quality checks and an ATM observation inspector](docs/assets/workspace.jpg)
 
-## Start here
+## Three ways to review the work
 
-| If you want to… | Go to… |
-| --- | --- |
-| Try the product in a browser | [Interactive synthetic desk](https://vanshkamra12.github.io/nifty-market-lab/) |
-| Understand the engineering | [Architecture and boundaries](docs/architecture.md) |
-| Review actual extracted code | [Bounded frame decoder](marketlab/reader.py), [pricing helpers](marketlab/pricing.py) |
-| Inspect failure handling | [Decoder tests](tests/test_reader.py), [quote and payoff tests](tests/test_models.py) |
-| Understand the research | [Two research case studies](docs/research.md) |
-| Understand authorship and provenance | [Project story](docs/project-story.md), [provenance](docs/provenance.md) |
-| Know what is unfinished | [Capabilities and limitations](docs/limitations.md) |
+| Track | What actually runs | Start here |
+|---|---|---|
+| **Data engineering** | Bounded frame decoding, faults, gaps, publisher drops and cache invalidation | [Scenario runner](marketlab/scenarios.py), [decoder](marketlab/reader.py), [architecture](docs/architecture.md) |
+| **Applied ML** | Trained logistic/MLP models on generated operational telemetry; held-out and stress evaluation | [Model card](docs/model-card.md), [frozen method](docs/ml-method.md), [artifacts](experiments/stream-risk-v1) |
+| **Quantitative finance** | Guarded Black–76 pricing and before-cost spread payoff arithmetic | [Pricing](marketlab/pricing.py), [invariant tests](tests/test_contracts.py), [historical case studies](docs/research.md) |
 
-## The problem
+[Project contribution and AI assistance](docs/project-story.md) · [Resume bullets and interview walkthrough](docs/resume.md) · [Provenance](docs/provenance.md) · [Limitations](docs/limitations.md)
 
-An option-chain screen can look healthy while individual quotes are missing, old or crossed. A gap-free consumer sequence can coexist with publisher-side drops. A strategy can have an attractive payoff diagram without an executable edge.
+## The engineering question
 
-This project makes those distinctions inspectable rather than hiding them behind a single green status.
+A screen can look healthy while one quote is missing or crossed. A consumer can see no sequence gap while a publisher drops data. An attractive payoff diagram can exist without a trading edge. This project keeps those distinctions explicit.
 
-## What you can try
+In the browser, inject missing/crossed/stale quotes or an unknown clock. The ATM inspector shows bid, ask, local age, computed mid and the reason for rejection. Separate repeatable controls inject gaps, publisher drops and reconnects. A reconnect clears quotes and waits for an explicit fresh batch.
 
-- **Replay a synthetic desk.** Generated index levels and Black–76 model option prices update locally. Seed 42 makes the browser path reproducible within that simulator.
-- **Inject faults.** Remove an ask, cross a quote, increase its simulated age, inject a sequence gap, add publisher drops or start a new connection epoch.
-- **Inspect the boundary.** Missing or invalid quotes do not produce a mid. Past stream gaps stay visible until reset.
-- **Explore call spreads.** Adjust the net premium and compare mirrored bull/bear expiry payoffs. All values are before costs and taxes; no trading performance is implied.
-- **Run the extracted Python core.** Test fragmented input, bounded buffers, bad handshakes, sequence ordering, callback faults and truncated EOF.
+The browser is a **standalone JavaScript simulation**. It does not execute Python or contact a market feed. It fetches only the committed synthetic ML report from the same site. The CLI and offline ML pipeline exercise the actual Python decoder.
 
-The browser is a **standalone JavaScript simulation**. It does not invoke the Python decoder or connect to the private production system. The CLI exercises that decoder with synthetic frames.
+## The ML experiment
 
-## Run locally
+**Question:** can past observable telemetry predict a new stream disruption in the next 30 seconds?
 
-Python **3.12 or newer**. The runtime uses only the standard library.
+- **Data:** 96 independently seeded ten-minute sessions; 2,154 eligible decisions. This is generated operational data, not real market history.
+- **Partitions:** 48 training, 16 validation, 16 test and 16 prescribed stress sessions. Overlapping windows remain together; no random row-level split.
+- **Comparisons:** prevalence, a fixed age rule, logistic regression, a `(32,16)` ReLU MLP and a shuffled-label control.
+- **Evaluation:** training-only preprocessing, validation-only alert thresholds, AP/Brier, incident-aware recall, false alerts/hour and session-bootstrap intervals.
+- **Evidence:** a frozen spec, transparent JSON weights, held-out predictions, environment, hashes, leakage checks and an independent stored-metric verifier.
+
+**The larger model did not win.** On ordinary-holdout AP, the MLP did not beat the age rule or logistic model. Prevalence had better Brier scores than the learned models. Also retained: an optimiser warning; the age rule breaking its alert budget under stress (7.875 false alerts/hour against a budget of 6); and the shuffled-label control showing apparent stress ranking skill (AP 0.628 vs prevalence 0.580). These are simulator results, not real-feed or finance-domain validation. [Full results and limitations](docs/model-card.md).
+
+## Run the core — standard library only
+
+Python **3.12+**:
 
 ```bash
 git clone https://github.com/vanshkamra12/nifty-market-lab.git
 cd nifty-market-lab
 python -m marketlab --steps 12
+python -m marketlab --scenario resilience
 ```
 
-The JSON Lines output labels every observation `"synthetic": true`. Every fifth tick is crossed and every seventh tick has a missing ask, with missing-side injection taking precedence on overlaps.
+The basic JSONL generator labels every row synthetic. The resilience scenario passes fragmented/coalesced frames through the decoder, demonstrates gaps separately from publisher drops, suppresses invalid mids, stops later callbacks after a protocol fault, and invalidates cached quotes before a new epoch.
 
 To serve the browser demo:
 
@@ -60,60 +63,60 @@ python -m http.server 8000 --bind localhost --directory docs
 # Open http://localhost:8000
 ```
 
-Run the checks:
+## Reproduce the ML lab — optional dependencies
+
+The benchmark runs from a source checkout; its spec and data are not bundled into the core wheel.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
-python scripts/check_publication.py
-node --test tests/web.test.mjs  # Node.js 22+; no npm packages
+python -m pip install -r experiments/stream-risk-v1/requirements.txt
+python -m marketlab.ml_lab --output artifacts/reproduction --no-docs
 ```
 
-## Architecture at a glance
+Use a new empty directory. Canonical and partial results are protected. CPU/library differences can change fitted weights; no cross-platform bit-identical refit is promised. The original run and all warnings remain immutable.
+
+Verify the stored public results without training or installing ML packages:
+
+```bash
+python scripts/check_ml_artifacts.py
+```
+
+This independently recomputes AP, Brier and prevalence from saved predictions and verifies artifact/source hashes.
+
+## Tests and release checks
+
+```bash
+python -m pip install -e '.[dev,ml]'
+python -m pytest -q
+node --test tests/web.test.mjs
+python scripts/check_publication.py
+npm ci
+npm run test:browser
+```
+
+Playwright requires its Chromium installation (`npx playwright install chromium`). CI runs the actual browser cases on GitHub; it also builds a wheel and tests its installation in a clean environment outside the checkout. Core tests can run with `.[dev]`; optional ML mechanics skip if dependencies are absent. CI never regenerates or retrains the frozen benchmark.
+
+## Architecture and boundaries
 
 ```mermaid
 flowchart LR
-  S[Synthetic NDJSON producer] --> P[Extracted Python FramePump]
-  P --> Q[Local quote checks]
-  Q --> O[Explicit JSONL observations]
-  B[Separate browser simulator] --> D[Interactive synthetic desk]
-  T[Synthetic tests] -. falsify .-> P
-  T -. verify invariants .-> Q
+  S[Synthetic wire producer] --> P[Bounded Python decoder]
+  P --> Q[Explicit quote checks and fault replay]
+  P --> F[Past-only synthetic telemetry features]
+  F --> M[Fixed logistic / MLP experiment]
+  M --> R[Versioned results and JSON weights]
+  R --> B[Separate browser workspace]
+  T[Unit, browser and wheel checks] -. verify .-> Q
 ```
 
-The original platform also contains ingestion, archival, news and research infrastructure. Those private connectors and datasets are intentionally outside this public export. The diagram describes what actually runs here.
+The historical platform's broker, archival, news and registry connectors remain private and disconnected here. Prior historical studies are case-study summaries, not publicly reproduced return series. **No real or paper order engine, price forecast, validated real-world monitoring service or profitable strategy is claimed.**
 
-## Research lessons
+## What an interviewer can inspect
 
-Two historical studies in the original project investigated call spreads across regimes and adding a put hedge to call buying. Their recorded verdicts were **INSUFFICIENT_POWER** and **NO_EDGE_FOUND**, respectively. They used historical closing-price proxies and do not establish an executable trading edge. [Trial/spec bindings and limits](docs/research.md).
+- Callback ordering, handshakes, explicit EOF, bounded buffering and fault persistence.
+- Extreme-input contracts, positive option time value, parity and saturated spread payoffs.
+- Session-separated evaluation, future-mutation tests, transparent neural inference and a failed-complexity lesson.
+- Real browser acceptance, installed-wheel verification, source/artifact hashes and secret-pattern checks.
 
-The useful work was defining information availability, preserving missingness, accounting for costs and recognising when evidence could not support a conclusion. This showcase does not rerun either study or distribute its source market data.
-
-## What this project demonstrates
-
-**Python engineering:** incremental parsing, explicit failure semantics, deterministic fixtures and bounded state.
-
-**Finance:** forward-based option pricing, put–call parity, spread exposure and payoff/cost distinctions.
-
-**Research practice:** point-in-time design, prior-exposure disclosure, independent checks and honest negative results.
-
-**Product communication:** an inspectable interface that distinguishes observation from acceptance.
-
-This is **not a trained ML system**. AI coding assistants supported implementation, research organisation and reviews; there is no claimed predictive AI model. [Authorship and AI assistance](docs/project-story.md).
-
-## Scope and status
-
-| Component | Status in this repository |
-| --- | --- |
-| Frame decoder | Extracted implementation, synthetic tests included |
-| Black–76 price helpers | Extracted pure functions, synthetic invariant tests |
-| Quote checks and CLI | New portable showcase implementation |
-| Browser workspace | New synthetic simulation, not a real feed |
-| Historical studies | Case-study summaries only; private artifacts not exported |
-| Live broker, news and cloud infrastructure | Disconnected; operational availability is not claimed |
-| Full-day multi-strategy paper trading / real orders | Not implemented here |
-| Trained ML forecasts / validated profitability | Not claimed |
-
-Built by **[Vansh Kamra](https://github.com/vanshkamra12)** using AI-assisted development. MIT-licensed code. Synthetic examples only; not investment advice.
+Built by **[Vansh Kamra](https://github.com/vanshkamra12)** using AI-assisted development. [Authorship disclosure](docs/project-story.md). MIT-licensed code and generated synthetic artifacts; educational use, not investment advice.

@@ -66,3 +66,17 @@ test("ring drops degrade even without a sequence gap", () => {
   assert.equal(streamVerdict(2, 0), "DEGRADED");
   assert.equal(streamVerdict(0, 0, true), "WAITING");
 });
+
+test("tail payoff saturates and invalid configuration fails explicitly", () => {
+  assert.equal(vertical(1e20, 26000, 26200, 65), 135);
+  assert.equal(vertical(1e20, 26000, 26200, 65, false), -135);
+  for (const threshold of [NaN, Infinity, -1])
+    assert.throws(() => quoteCheck(100, 101, 1e9, threshold));
+  for (const args of [
+    [1e-300, 1e300, 0.2, 1, true, 0],
+    [100, 100, 1e308, 1, true, 0],
+    [100, 100, 0.2, 1, true, -1000],
+  ])
+    assert.throws(() => black76(...args));
+  assert.equal(black76(120, 100, 0.2, 0, true, 0), 20);
+});

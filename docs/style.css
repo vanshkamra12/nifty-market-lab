@@ -2,7 +2,7 @@
   --paper: #f5f5ef;
   --white: #fff;
   --ink: #182f2d;
-  --muted: #687471;
+  --muted: #53635b;
   --line: #dde2d9;
   --green: #287360;
   --mint: #e8f1e9;
@@ -99,6 +99,11 @@ button:hover {
 .topbar nav a:hover {
   color: var(--green);
 }
+/* four nav links: keep each on one line, tighten below 900px, hide below 760px like the phone layout */
+.topbar nav a,
+.source-link {
+  white-space: nowrap;
+}
 .source-link {
   font-weight: 600;
   font-size: 13px;
@@ -191,7 +196,7 @@ h3 {
 .mini-index {
   font-family: ui-monospace, monospace;
   font-size: 10px;
-  color: #77817a;
+  color: #53635b;
   letter-spacing: 0.06em;
 }
 .hero-note p {
@@ -255,7 +260,7 @@ pre {
   border-right: 0;
 }
 .instrument-strip article > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.11em;
   color: var(--muted);
   font-weight: 650;
@@ -305,18 +310,18 @@ pre {
   gap: 12px;
 }
 .tag {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.07em;
   padding: 4px 7px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  color: #707b73;
+  color: var(--muted);
   white-space: nowrap;
 }
 .chart-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 11px;
   padding: 0 23px;
   color: var(--muted);
 }
@@ -345,8 +350,8 @@ pre {
   display: flex;
   justify-content: space-between;
   font-family: ui-monospace, monospace;
-  font-size: 8px;
-  color: #7c847e;
+  font-size: 11px;
+  color: #53635b;
   padding: 3px 22px 17px;
 }
 .health-panel .panel-heading {
@@ -395,7 +400,7 @@ pre {
   font-size: 20px;
 }
 .health-counts small {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .fine-print {
@@ -434,9 +439,9 @@ table {
   white-space: nowrap;
 }
 th {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  color: #748073;
+  color: #52634f;
   text-align: right;
   padding: 11px 20px;
   border-bottom: 1px solid var(--line);
@@ -470,7 +475,7 @@ tr:last-child td {
 }
 .state {
   font-family: ui-monospace, monospace;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   color: #3b7862;
 }
@@ -483,7 +488,7 @@ tr:last-child td {
   justify-content: space-between;
   gap: 20px;
   border-top: 1px solid var(--line);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 .journal {
@@ -506,7 +511,7 @@ tr:last-child td {
 }
 .journal-row time {
   font-family: ui-monospace, monospace;
-  color: #849080;
+  color: #53635b;
 }
 .journal-row b {
   font-family: ui-monospace, monospace;
@@ -570,7 +575,7 @@ tr:last-child td {
   flex-direction: column;
 }
 .strike-pair small {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
@@ -596,7 +601,7 @@ tr:last-child td {
 .chart-legend {
   display: flex;
   gap: 18px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
 }
 #payoff-chart {
@@ -606,13 +611,13 @@ tr:last-child td {
   margin-top: 8px;
 }
 svg text {
-  fill: #7b857b;
+  fill: #53635b;
   font-family: ui-monospace, monospace;
   font-size: 10px;
 }
 .chart-note {
   text-align: center;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--muted);
   margin: 2px 0 22px;
 }
@@ -713,7 +718,7 @@ svg text {
   border-bottom: 1px solid var(--line);
 }
 .research-label {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
@@ -727,7 +732,7 @@ svg text {
   margin: 6px 0 12px;
 }
 .outcome {
-  font-size: 9px;
+  font-size: 11px;
   background: #e9eee4;
   color: #536c53;
   padding: 5px 8px;
@@ -787,8 +792,8 @@ footer a {
 }
 footer small {
   flex-basis: 100%;
-  font-size: 9px;
-  color: #7b857a;
+  font-size: 11px;
+  color: #53635b;
   border-top: 1px solid var(--line);
   padding-top: 19px;
   margin-top: 4px;
@@ -818,6 +823,9 @@ footer small {
   }
   .topbar {
     padding: 0 25px;
+  }
+  .topbar nav {
+    gap: 18px;
   }
   .disclosure {
     padding: 10px 25px;
@@ -868,11 +876,16 @@ footer small {
     padding: 16px;
   }
   .tag {
-    font-size: 7px;
+    font-size: 11px;
   }
   td,
   th {
     padding: 10px 13px;
+  }
+}
+@media (max-width: 760px) {
+  .topbar nav {
+    display: none;
   }
 }
 @media (max-width: 620px) {
@@ -900,12 +913,12 @@ footer small {
   }
   .disclosure {
     padding: 9px 19px;
-    font-size: 9px;
+    font-size: 11px;
     gap: 8px;
     align-items: flex-start;
   }
   .disclosure strong {
-    font-size: 8px;
+    font-size: 11px;
   }
   .disclosure .live-dot {
     margin-top: 4px;
@@ -923,7 +936,7 @@ footer small {
     display: none;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.1em;
   }
   h1 {
@@ -962,10 +975,10 @@ footer small {
     border-bottom: 1px solid var(--line);
   }
   .instrument-strip article > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .instrument-strip small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .instrument-value {
     font-size: 24px;
@@ -981,7 +994,7 @@ footer small {
     font-size: 11px;
   }
   .health-panel .fine-print {
-    font-size: 9px !important;
+    font-size: 11px !important;
   }
   .health-counts {
     margin-bottom: 12px;
@@ -993,31 +1006,31 @@ footer small {
     font-size: 12px;
   }
   .chain-panel .panel-heading p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .chain-panel .tag {
-    font-size: 6px;
+    font-size: 11px;
   }
   .quality-banner {
     padding: 8px 16px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .panel-footer {
     flex-direction: column;
     gap: 4px;
-    font-size: 8px;
+    font-size: 11px;
     padding: 10px 16px;
   }
   .journal-row {
     grid-template-columns: 51px 90px 1fr;
     gap: 6px;
-    font-size: 9px;
+    font-size: 11px;
   }
   #journal {
     padding: 0 16px 12px;
   }
   .journal .tag {
-    font-size: 6px;
+    font-size: 11px;
   }
   .payoff-section {
     padding: 43px 0;
@@ -1060,7 +1073,7 @@ footer small {
     font-size: 22px;
   }
   .run-section pre {
-    font-size: 9px;
+    font-size: 11px;
     padding: 12px;
   }
   footer {
@@ -1071,11 +1084,211 @@ footer small {
     gap: 6px;
   }
   footer span {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+.stream-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 22px 0;
+}
+.stream-actions button {
+  font-size: 11px;
+  padding: 6px 8px;
+}
+.stream-actions [hidden] {
+  display: none;
+}
+.observation-panel {
+  margin-top: 15px;
+}
+.observation-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 0 22px 18px;
+}
+.observation-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.observation-grid small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.observation-grid strong {
+  font:
+    500 17px ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.observation-reason {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 12px 22px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 620px) {
+  .observation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 16px 16px;
+  }
+  .observation-reason {
+    padding: 12px 16px;
+  }
+  .health-counts {
+    margin-top: 16px;
+  }
+  .panel-heading {
+    flex-wrap: wrap;
+  }
+  .chart-axis {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .disclosure {
+    flex-wrap: wrap;
+  }
+  .brand {
+    letter-spacing: 0.04em;
+  }
+  .desk-grid .panel {
+    min-width: 0;
+  }
+  .chart-legend {
+    flex-wrap: wrap;
+  }
+}
+
+.ml-section {
+  padding-top: 55px;
+  scroll-margin-top: 20px;
+}
+.ml-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  margin-bottom: 22px;
+}
+.ml-intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ml-design {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-left: 2px solid #adc5ac;
+  padding: 12px 0 12px 24px;
+}
+.ml-design small {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.ml-design strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+.ml-design span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ml-results-panel label {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ml-results-panel select {
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #f5f7f1;
+  color: var(--ink);
+}
+.ml-results-panel td:first-child,
+.ml-results-panel th:first-child {
+  text-align: left;
+}
+.ml-results-panel th:nth-child(3),
+.ml-results-panel td:nth-child(3) {
+  text-align: right;
+}
+.ml-report-status {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+.ml-lessons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 22px 0;
+}
+.ml-lessons p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.ml-lessons h3 {
+  font-size: 15px;
+}
+.ml-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.budget-exceeded {
+  color: #9b3d20;
+}
+.ml-results-panel table {
+  min-width: 680px;
+}
+@media (max-width: 620px) {
+  /* minmax(0, 1fr): a long unbroken label must not widen the page past a 320px screen */
+  .ml-intro,
+  .ml-lessons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .ml-intro .tag {
+    display: inline-block;
+    white-space: normal;
+  }
+  .ml-section {
+    padding-top: 40px;
+  }
+  .ml-design {
+    padding-left: 16px;
+  }
+  .ml-design strong {
+    font-size: 17px;
+  }
+  .ml-links {
+    gap: 12px 20px;
+  }
+  .ml-results-panel .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .ml-report-status {
+    padding: 12px 16px;
   }
 }

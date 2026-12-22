@@ -1,0 +1,1682 @@
+[
+  {
+    "eligible_decisions": 31,
+    "id": "train-000",
+    "observed_publisher_drops": 544,
+    "observed_sequence_gap_messages": 9,
+    "observed_ticks": 3864,
+    "onsets": [
+      123.88780614217276,
+      374.0,
+      593.7430730419296
+    ],
+    "seconds": 600,
+    "seed": 1000,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 34,
+    "id": "train-001",
+    "observed_publisher_drops": 928,
+    "observed_sequence_gap_messages": 3,
+    "observed_ticks": 3394,
+    "onsets": [
+      25.0,
+      103.0,
+      266.0,
+      573.0
+    ],
+    "seconds": 600,
+    "seed": 1001,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 23,
+    "id": "train-002",
+    "observed_publisher_drops": 382,
+    "observed_sequence_gap_messages": 39,
+    "observed_ticks": 3902,
+    "onsets": [
+      71.0,
+      112.17523765498278,
+      149.0,
+      357.07438869665776,
+      441.53737752217523,
+      588.0
+    ],
+    "seconds": 600,
+    "seed": 1002,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-003",
+    "observed_publisher_drops": 358,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3679,
+    "onsets": [
+      45.60184586282175,
+      96.0,
+      143.34556232516516,
+      174.0,
+      346.8807867174765,
+      398.0,
+      497.3255657275999,
+      529.3971205969967
+    ],
+    "seconds": 600,
+    "seed": 1003,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-004",
+    "observed_publisher_drops": 146,
+    "observed_sequence_gap_messages": 23,
+    "observed_ticks": 3319,
+    "onsets": [
+      110.62072705518246,
+      179.45355214360276,
+      222.62190713468678,
+      264.0,
+      332.0,
+      406.0,
+      515.1323115152688,
+      546.089167226178,
+      580.359670844926
+    ],
+    "seconds": 600,
+    "seed": 1004,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-005",
+    "observed_publisher_drops": 536,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 4338,
+    "onsets": [
+      86.0,
+      249.54220758034367,
+      357.0,
+      396.0,
+      439.0,
+      562.0
+    ],
+    "seconds": 600,
+    "seed": 1005,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 32,
+    "id": "train-006",
+    "observed_publisher_drops": 271,
+    "observed_sequence_gap_messages": 30,
+    "observed_ticks": 3555,
+    "onsets": [
+      1.860255444205085,
+      79.0,
+      252.4291676801855,
+      368.0,
+      593.0
+    ],
+    "seconds": 600,
+    "seed": 1006,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "train-007",
+    "observed_publisher_drops": 1088,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3648,
+    "onsets": [
+      39.0,
+      101.0,
+      235.0,
+      327.4003446410317,
+      431.8575684799956,
+      555.0
+    ],
+    "seconds": 600,
+    "seed": 1007,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "train-008",
+    "observed_publisher_drops": 242,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3572,
+    "onsets": [
+      54.562488052017926,
+      362.0,
+      433.0,
+      519.3649378556347,
+      600.0
+    ],
+    "seconds": 600,
+    "seed": 1008,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 18,
+    "id": "train-009",
+    "observed_publisher_drops": 229,
+    "observed_sequence_gap_messages": 12,
+    "observed_ticks": 3424,
+    "onsets": [
+      3.0,
+      114.48730619301774,
+      166.0,
+      276.0,
+      389.7899187569842,
+      475.5522348792224
+    ],
+    "seconds": 600,
+    "seed": 1009,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 8,
+    "id": "train-010",
+    "observed_publisher_drops": 1544,
+    "observed_sequence_gap_messages": 34,
+    "observed_ticks": 4137,
+    "onsets": [
+      44.56927520175136,
+      284.0,
+      365.0,
+      419.0,
+      474.0
+    ],
+    "seconds": 600,
+    "seed": 1010,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 16,
+    "id": "train-011",
+    "observed_publisher_drops": 772,
+    "observed_sequence_gap_messages": 10,
+    "observed_ticks": 3980,
+    "onsets": [
+      121.0,
+      170.70177662764118,
+      212.0,
+      531.0
+    ],
+    "seconds": 600,
+    "seed": 1011,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "train-012",
+    "observed_publisher_drops": 262,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3322,
+    "onsets": [
+      22.084783259382107,
+      82.58966483264713,
+      154.4697740155529,
+      197.3883334691562,
+      301.0,
+      427.17677699718433,
+      549.3868008629053
+    ],
+    "seconds": 600,
+    "seed": 1012,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "train-013",
+    "observed_publisher_drops": 351,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3874,
+    "onsets": [
+      35.0,
+      190.0,
+      301.0,
+      530.2564790592936
+    ],
+    "seconds": 600,
+    "seed": 1013,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "train-014",
+    "observed_publisher_drops": 744,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3404,
+    "onsets": [
+      37.22843663609654,
+      117.0,
+      271.0,
+      364.0,
+      479.0,
+      565.4563672236372
+    ],
+    "seconds": 600,
+    "seed": 1014,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 31,
+    "id": "train-015",
+    "observed_publisher_drops": 391,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3077,
+    "onsets": [
+      98.66511609364066,
+      211.0,
+      422.55575092463505,
+      465.0,
+      542.4841428993859,
+      583.5649616573929
+    ],
+    "seconds": 600,
+    "seed": 1015,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "train-016",
+    "observed_publisher_drops": 472,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3922,
+    "onsets": [
+      7.679529806086669,
+      97.0,
+      140.0,
+      189.48970723855578,
+      334.0,
+      518.0
+    ],
+    "seconds": 600,
+    "seed": 1016,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "train-017",
+    "observed_publisher_drops": 139,
+    "observed_sequence_gap_messages": 24,
+    "observed_ticks": 3323,
+    "onsets": [
+      42.78994247013202,
+      107.54033350101464,
+      157.0,
+      207.0,
+      245.88230109148125,
+      334.42995104496924,
+      421.0,
+      540.1215337581754,
+      592.1821078474238
+    ],
+    "seconds": 600,
+    "seed": 1017,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "train-018",
+    "observed_publisher_drops": 337,
+    "observed_sequence_gap_messages": 4,
+    "observed_ticks": 3713,
+    "onsets": [
+      87.0,
+      242.0,
+      450.1222313851008,
+      503.74324999870885
+    ],
+    "seconds": 600,
+    "seed": 1018,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 23,
+    "id": "train-019",
+    "observed_publisher_drops": 865,
+    "observed_sequence_gap_messages": 3,
+    "observed_ticks": 3453,
+    "onsets": [
+      18.450526883426456,
+      71.0,
+      124.0,
+      232.0,
+      379.0,
+      448.36928136623146,
+      535.0,
+      593.0
+    ],
+    "seconds": 600,
+    "seed": 1019,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "train-020",
+    "observed_publisher_drops": 634,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3492,
+    "onsets": [
+      19.0,
+      99.0,
+      161.0,
+      221.0,
+      396.19647963352617,
+      455.0,
+      523.2439592614139,
+      555.0
+    ],
+    "seconds": 600,
+    "seed": 1020,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 12,
+    "id": "train-021",
+    "observed_publisher_drops": 1456,
+    "observed_sequence_gap_messages": 9,
+    "observed_ticks": 4017,
+    "onsets": [
+      18.0,
+      111.0,
+      260.5666154089977,
+      306.13354312442027,
+      362.0,
+      479.0
+    ],
+    "seconds": 600,
+    "seed": 1021,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-022",
+    "observed_publisher_drops": 438,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3508,
+    "onsets": [
+      43.769113990769654,
+      76.0,
+      120.0,
+      183.0,
+      315.38368648611373,
+      462.0,
+      510.0
+    ],
+    "seconds": 600,
+    "seed": 1022,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 33,
+    "id": "train-023",
+    "observed_publisher_drops": 258,
+    "observed_sequence_gap_messages": 4,
+    "observed_ticks": 3486,
+    "onsets": [
+      14.0,
+      90.81548687016495,
+      330.0,
+      402.2501405790366
+    ],
+    "seconds": 600,
+    "seed": 1023,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 17,
+    "id": "train-024",
+    "observed_publisher_drops": 1036,
+    "observed_sequence_gap_messages": 42,
+    "observed_ticks": 3442,
+    "onsets": [
+      56.346300534141314,
+      200.63786041360603,
+      234.0,
+      417.0,
+      562.1354531859018
+    ],
+    "seconds": 600,
+    "seed": 1024,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 23,
+    "id": "train-025",
+    "observed_publisher_drops": 596,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3617,
+    "onsets": [
+      2.4188999655716565,
+      78.0,
+      193.4964832811252,
+      245.0,
+      382.6865996448354,
+      560.0
+    ],
+    "seconds": 600,
+    "seed": 1025,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 14,
+    "id": "train-026",
+    "observed_publisher_drops": 963,
+    "observed_sequence_gap_messages": 10,
+    "observed_ticks": 3532,
+    "onsets": [
+      11.817691598605233,
+      70.0,
+      159.7342227460334,
+      337.0,
+      427.0,
+      483.0942461861434,
+      530.8237182412377
+    ],
+    "seconds": 600,
+    "seed": 1026,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 26,
+    "id": "train-027",
+    "observed_publisher_drops": 924,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3440,
+    "onsets": [
+      65.0,
+      215.59361820892593,
+      269.0,
+      458.3721592536887,
+      573.6017512357878
+    ],
+    "seconds": 600,
+    "seed": 1027,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 27,
+    "id": "train-028",
+    "observed_publisher_drops": 322,
+    "observed_sequence_gap_messages": 26,
+    "observed_ticks": 3759,
+    "onsets": [
+      23.0,
+      185.0,
+      271.1088430016425,
+      422.66448346932174,
+      454.0,
+      573.0
+    ],
+    "seconds": 600,
+    "seed": 1028,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 20,
+    "id": "train-029",
+    "observed_publisher_drops": 623,
+    "observed_sequence_gap_messages": 26,
+    "observed_ticks": 3678,
+    "onsets": [
+      27.0,
+      165.62242078914196,
+      222.24952574932237,
+      293.2740236435725,
+      411.0,
+      517.0
+    ],
+    "seconds": 600,
+    "seed": 1029,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "train-030",
+    "observed_publisher_drops": 569,
+    "observed_sequence_gap_messages": 24,
+    "observed_ticks": 3462,
+    "onsets": [
+      50.1045867204995,
+      126.0,
+      308.0,
+      362.0,
+      419.1663385170682,
+      459.4711660301447,
+      492.0
+    ],
+    "seconds": 600,
+    "seed": 1030,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 20,
+    "id": "train-031",
+    "observed_publisher_drops": 1226,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3553,
+    "onsets": [
+      60.606184560052434,
+      129.32565523689587,
+      322.09324992540263,
+      440.3191926903403
+    ],
+    "seconds": 600,
+    "seed": 1031,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "train-032",
+    "observed_publisher_drops": 607,
+    "observed_sequence_gap_messages": 20,
+    "observed_ticks": 4032,
+    "onsets": [
+      25.120947087532606,
+      84.70102849375992,
+      205.80416831016615,
+      343.0,
+      388.0,
+      465.1332831752939,
+      540.6625198674509
+    ],
+    "seconds": 600,
+    "seed": 1032,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "train-033",
+    "observed_publisher_drops": 531,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3526,
+    "onsets": [
+      31.23536655366905,
+      107.75524431453519,
+      194.42655182261785,
+      243.0,
+      394.0,
+      429.0,
+      574.5481620459339
+    ],
+    "seconds": 600,
+    "seed": 1033,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 26,
+    "id": "train-034",
+    "observed_publisher_drops": 596,
+    "observed_sequence_gap_messages": 19,
+    "observed_ticks": 3291,
+    "onsets": [
+      49.83025414552647,
+      92.67715409996646,
+      124.09525141858836,
+      288.0,
+      385.12783154066847,
+      515.0
+    ],
+    "seconds": 600,
+    "seed": 1034,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "train-035",
+    "observed_publisher_drops": 233,
+    "observed_sequence_gap_messages": 12,
+    "observed_ticks": 3399,
+    "onsets": [
+      6.721375383126049,
+      70.09773181786231,
+      147.72174312458665,
+      200.8832325083857,
+      285.1556792096031,
+      341.66566996189624,
+      449.2215374604591,
+      556.1612393101167
+    ],
+    "seconds": 600,
+    "seed": 1035,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 24,
+    "id": "train-036",
+    "observed_publisher_drops": 350,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3810,
+    "onsets": [
+      48.0,
+      186.0,
+      242.57408854612913,
+      403.0,
+      473.2278448835929,
+      529.347322825138
+    ],
+    "seconds": 600,
+    "seed": 1036,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 23,
+    "id": "train-037",
+    "observed_publisher_drops": 493,
+    "observed_sequence_gap_messages": 22,
+    "observed_ticks": 3339,
+    "onsets": [
+      35.59848813511859,
+      66.0,
+      174.72438364830091,
+      245.0,
+      317.0,
+      477.11956456513946,
+      512.1777846830546,
+      584.7920475832449
+    ],
+    "seconds": 600,
+    "seed": 1037,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 26,
+    "id": "train-038",
+    "observed_publisher_drops": 762,
+    "observed_sequence_gap_messages": 9,
+    "observed_ticks": 3419,
+    "onsets": [
+      141.84030797110967,
+      209.0,
+      358.0,
+      538.6205764041608
+    ],
+    "seconds": 600,
+    "seed": 1038,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "train-039",
+    "observed_publisher_drops": 541,
+    "observed_sequence_gap_messages": 12,
+    "observed_ticks": 3476,
+    "onsets": [
+      56.62227944436008,
+      284.0,
+      353.0,
+      534.0
+    ],
+    "seconds": 600,
+    "seed": 1039,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-040",
+    "observed_publisher_drops": 798,
+    "observed_sequence_gap_messages": 50,
+    "observed_ticks": 3949,
+    "onsets": [
+      84.29487123758192,
+      188.0,
+      429.0,
+      469.18502286154705,
+      585.1906193074211
+    ],
+    "seconds": 600,
+    "seed": 1040,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 27,
+    "id": "train-041",
+    "observed_publisher_drops": 428,
+    "observed_sequence_gap_messages": 9,
+    "observed_ticks": 3944,
+    "onsets": [
+      121.16446325974266,
+      292.3665814600978,
+      510.3478125248634
+    ],
+    "seconds": 600,
+    "seed": 1041,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 19,
+    "id": "train-042",
+    "observed_publisher_drops": 989,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3743,
+    "onsets": [
+      25.68781150327765,
+      72.0,
+      207.85564919931358,
+      278.0,
+      337.0,
+      585.0
+    ],
+    "seconds": 600,
+    "seed": 1042,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 28,
+    "id": "train-043",
+    "observed_publisher_drops": 641,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3773,
+    "onsets": [
+      24.78014078610573,
+      326.0,
+      405.0701566631682,
+      543.3890600462162
+    ],
+    "seconds": 600,
+    "seed": 1043,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "train-044",
+    "observed_publisher_drops": 400,
+    "observed_sequence_gap_messages": 10,
+    "observed_ticks": 3397,
+    "onsets": [
+      12.550118162853934,
+      105.20547134931932,
+      264.1195813951278,
+      331.2295363764704,
+      372.74291029064,
+      492.0,
+      592.0
+    ],
+    "seconds": 600,
+    "seed": 1044,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 31,
+    "id": "train-045",
+    "observed_publisher_drops": 491,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3343,
+    "onsets": [
+      6.7592897835546335,
+      45.224642805380604,
+      174.32257132837435,
+      233.36484034204165,
+      293.46707562268534,
+      398.0,
+      551.0
+    ],
+    "seconds": 600,
+    "seed": 1045,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 20,
+    "id": "train-046",
+    "observed_publisher_drops": 429,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3965,
+    "onsets": [
+      28.538767948344834,
+      71.44099231615392,
+      134.34998502040764,
+      197.0,
+      280.78801372446753,
+      448.0,
+      524.0
+    ],
+    "seconds": 600,
+    "seed": 1046,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 13,
+    "id": "train-047",
+    "observed_publisher_drops": 1190,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3731,
+    "onsets": [
+      58.0,
+      186.0,
+      227.0,
+      389.7425009721595,
+      547.0
+    ],
+    "seconds": 600,
+    "seed": 1047,
+    "split": "train"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "validation-000",
+    "observed_publisher_drops": 442,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3728,
+    "onsets": [
+      72.0,
+      234.26977792717318,
+      301.0,
+      556.2364521433745
+    ],
+    "seconds": 600,
+    "seed": 2000,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 33,
+    "id": "validation-001",
+    "observed_publisher_drops": 700,
+    "observed_sequence_gap_messages": 3,
+    "observed_ticks": 3376,
+    "onsets": [
+      49.0,
+      249.39579249223826,
+      544.7367610199976
+    ],
+    "seconds": 600,
+    "seed": 2001,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 24,
+    "id": "validation-002",
+    "observed_publisher_drops": 275,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3190,
+    "onsets": [
+      44.37016965587606,
+      94.0,
+      169.24912917361397,
+      213.167852213329,
+      369.5744952206659,
+      478.0,
+      561.4852114219423
+    ],
+    "seconds": 600,
+    "seed": 2002,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "validation-003",
+    "observed_publisher_drops": 629,
+    "observed_sequence_gap_messages": 20,
+    "observed_ticks": 3268,
+    "onsets": [
+      86.22416532950348,
+      286.11695246412125,
+      338.0,
+      383.0,
+      436.0,
+      522.1634420332707
+    ],
+    "seconds": 600,
+    "seed": 2003,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 33,
+    "id": "validation-004",
+    "observed_publisher_drops": 637,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3310,
+    "onsets": [
+      18.250076830943712,
+      84.23655396416206,
+      133.1129169482194,
+      216.0,
+      344.1169936324646,
+      545.0
+    ],
+    "seconds": 600,
+    "seed": 2004,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 27,
+    "id": "validation-005",
+    "observed_publisher_drops": 572,
+    "observed_sequence_gap_messages": 2,
+    "observed_ticks": 4125,
+    "onsets": [
+      8.0,
+      107.47586022644042,
+      502.0,
+      581.0
+    ],
+    "seconds": 600,
+    "seed": 2005,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "validation-006",
+    "observed_publisher_drops": 549,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3771,
+    "onsets": [
+      40.53027700032998,
+      154.17579764898662,
+      338.26804246660765
+    ],
+    "seconds": 600,
+    "seed": 2006,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 28,
+    "id": "validation-007",
+    "observed_publisher_drops": 397,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3305,
+    "onsets": [
+      126.32897249297235,
+      199.86708672985222,
+      262.2923836671325,
+      340.0,
+      549.0
+    ],
+    "seconds": 600,
+    "seed": 2007,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 23,
+    "id": "validation-008",
+    "observed_publisher_drops": 522,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3610,
+    "onsets": [
+      3.19680358498914,
+      102.0,
+      162.0,
+      376.08931340152634,
+      494.1801789502979,
+      541.4730268556763,
+      576.0
+    ],
+    "seconds": 600,
+    "seed": 2008,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 24,
+    "id": "validation-009",
+    "observed_publisher_drops": 768,
+    "observed_sequence_gap_messages": 4,
+    "observed_ticks": 3837,
+    "onsets": [
+      100.0,
+      237.0,
+      344.0,
+      487.0
+    ],
+    "seconds": 600,
+    "seed": 2009,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 28,
+    "id": "validation-010",
+    "observed_publisher_drops": 281,
+    "observed_sequence_gap_messages": 25,
+    "observed_ticks": 3275,
+    "onsets": [
+      12.860923889579778,
+      78.38723883755307,
+      127.3221954157598,
+      287.0,
+      401.14460059078533,
+      499.0
+    ],
+    "seconds": 600,
+    "seed": 2010,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "validation-011",
+    "observed_publisher_drops": 485,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3523,
+    "onsets": [
+      22.404858265953756,
+      156.14296156415588,
+      235.0,
+      321.0,
+      428.4286792224724,
+      466.0,
+      579.0
+    ],
+    "seconds": 600,
+    "seed": 2011,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 24,
+    "id": "validation-012",
+    "observed_publisher_drops": 601,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3229,
+    "onsets": [
+      2.8630466178455025,
+      33.0,
+      87.13208043534716,
+      174.35995768055596,
+      313.0,
+      373.2278502277923,
+      430.0,
+      544.0
+    ],
+    "seconds": 600,
+    "seed": 2012,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "validation-013",
+    "observed_publisher_drops": 364,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3616,
+    "onsets": [
+      78.19615434454116,
+      173.0,
+      270.0,
+      422.3438910830902,
+      538.0
+    ],
+    "seconds": 600,
+    "seed": 2013,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "validation-014",
+    "observed_publisher_drops": 442,
+    "observed_sequence_gap_messages": 5,
+    "observed_ticks": 3485,
+    "onsets": [
+      35.083407251066696,
+      156.0,
+      238.53413369758914,
+      289.0,
+      524.4384568302563
+    ],
+    "seconds": 600,
+    "seed": 2014,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 26,
+    "id": "validation-015",
+    "observed_publisher_drops": 663,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3376,
+    "onsets": [
+      113.34741616233107,
+      159.0,
+      228.0,
+      422.3709426950563,
+      552.0
+    ],
+    "seconds": 600,
+    "seed": 2015,
+    "split": "validation"
+  },
+  {
+    "eligible_decisions": 14,
+    "id": "test-000",
+    "observed_publisher_drops": 835,
+    "observed_sequence_gap_messages": 10,
+    "observed_ticks": 3690,
+    "onsets": [
+      44.47253095601876,
+      190.14957667866426,
+      411.0,
+      481.55331483856486,
+      548.6813908651633
+    ],
+    "seconds": 600,
+    "seed": 3000,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "test-001",
+    "observed_publisher_drops": 303,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3395,
+    "onsets": [
+      62.77271887680896,
+      130.07296769933396,
+      295.0,
+      375.19779287855795,
+      495.3756542299049,
+      564.0
+    ],
+    "seconds": 600,
+    "seed": 3001,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 16,
+    "id": "test-002",
+    "observed_publisher_drops": 1426,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3912,
+    "onsets": [
+      6.0,
+      156.0,
+      306.0,
+      549.0
+    ],
+    "seconds": 600,
+    "seed": 3002,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "test-003",
+    "observed_publisher_drops": 396,
+    "observed_sequence_gap_messages": 6,
+    "observed_ticks": 3710,
+    "onsets": [
+      328.0,
+      438.0,
+      546.0
+    ],
+    "seconds": 600,
+    "seed": 3003,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 41,
+    "id": "test-004",
+    "observed_publisher_drops": 129,
+    "observed_sequence_gap_messages": 2,
+    "observed_ticks": 3358,
+    "onsets": [
+      322.0,
+      467.55814990194534,
+      521.1773885112331
+    ],
+    "seconds": 600,
+    "seed": 3004,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 27,
+    "id": "test-005",
+    "observed_publisher_drops": 389,
+    "observed_sequence_gap_messages": 29,
+    "observed_ticks": 3294,
+    "onsets": [
+      17.110041411968275,
+      250.7731469986398,
+      459.5512309096869,
+      510.0
+    ],
+    "seconds": 600,
+    "seed": 3005,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 21,
+    "id": "test-006",
+    "observed_publisher_drops": 699,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3393,
+    "onsets": [
+      66.0,
+      180.76978116755993,
+      238.0,
+      350.47212063399303,
+      396.26437948470715
+    ],
+    "seconds": 600,
+    "seed": 3006,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 29,
+    "id": "test-007",
+    "observed_publisher_drops": 573,
+    "observed_sequence_gap_messages": 2,
+    "observed_ticks": 3453,
+    "onsets": [
+      79.0,
+      363.1680231332914
+    ],
+    "seconds": 600,
+    "seed": 3007,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 17,
+    "id": "test-008",
+    "observed_publisher_drops": 874,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 4079,
+    "onsets": [
+      31.08806826845859,
+      162.0,
+      267.0,
+      318.15343240916974,
+      427.5518274955606
+    ],
+    "seconds": 600,
+    "seed": 3008,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "test-009",
+    "observed_publisher_drops": 487,
+    "observed_sequence_gap_messages": 10,
+    "observed_ticks": 3821,
+    "onsets": [
+      64.16580133934589,
+      195.78900469923994,
+      279.0,
+      368.47672499339006,
+      420.1127674240708,
+      529.7025088287263
+    ],
+    "seconds": 600,
+    "seed": 3009,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 30,
+    "id": "test-010",
+    "observed_publisher_drops": 271,
+    "observed_sequence_gap_messages": 11,
+    "observed_ticks": 3456,
+    "onsets": [
+      98.0,
+      236.0,
+      358.5615198233901,
+      429.0
+    ],
+    "seconds": 600,
+    "seed": 3010,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 12,
+    "id": "test-011",
+    "observed_publisher_drops": 1070,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3982,
+    "onsets": [
+      23.0,
+      103.53606962035933,
+      272.85134759309454,
+      344.33226562110696,
+      597.0
+    ],
+    "seconds": 600,
+    "seed": 3011,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "test-012",
+    "observed_publisher_drops": 434,
+    "observed_sequence_gap_messages": 8,
+    "observed_ticks": 3575,
+    "onsets": [
+      58.0,
+      189.34431717689094,
+      221.0,
+      323.0,
+      369.0,
+      445.23007158734345,
+      599.5723731213044
+    ],
+    "seconds": 600,
+    "seed": 3012,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "test-013",
+    "observed_publisher_drops": 496,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3961,
+    "onsets": [
+      84.60293298262023,
+      134.0,
+      171.0,
+      292.3570280807346,
+      326.2155882846004,
+      477.64354060870545,
+      571.0
+    ],
+    "seconds": 600,
+    "seed": 3013,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "test-014",
+    "observed_publisher_drops": 725,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3366,
+    "onsets": [
+      32.0,
+      122.46656479234758,
+      184.0,
+      324.0,
+      424.0,
+      563.1208018727293
+    ],
+    "seconds": 600,
+    "seed": 3014,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 20,
+    "id": "test-015",
+    "observed_publisher_drops": 115,
+    "observed_sequence_gap_messages": 28,
+    "observed_ticks": 3354,
+    "onsets": [
+      36.0,
+      238.12492090929462,
+      269.71030781387645,
+      359.87263669950227,
+      407.7873139736784,
+      478.0,
+      541.2975807506176
+    ],
+    "seconds": 600,
+    "seed": 3015,
+    "split": "test"
+  },
+  {
+    "eligible_decisions": 9,
+    "id": "stress-000",
+    "observed_publisher_drops": 1653,
+    "observed_sequence_gap_messages": 40,
+    "observed_ticks": 3346,
+    "onsets": [
+      18.253831898970358,
+      59.0,
+      135.0,
+      293.2775393455158,
+      348.0,
+      417.0
+    ],
+    "seconds": 600,
+    "seed": 4000,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "stress-001",
+    "observed_publisher_drops": 1123,
+    "observed_sequence_gap_messages": 24,
+    "observed_ticks": 3289,
+    "onsets": [
+      21.54974916815745,
+      203.8282030502607,
+      315.14172896639127,
+      360.0,
+      394.54312353766477,
+      551.0
+    ],
+    "seconds": 600,
+    "seed": 4001,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 22,
+    "id": "stress-002",
+    "observed_publisher_drops": 566,
+    "observed_sequence_gap_messages": 13,
+    "observed_ticks": 3447,
+    "onsets": [
+      47.0,
+      144.0,
+      226.11422986438066,
+      273.8248276121106,
+      342.0,
+      453.0
+    ],
+    "seconds": 600,
+    "seed": 4002,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 11,
+    "id": "stress-003",
+    "observed_publisher_drops": 1354,
+    "observed_sequence_gap_messages": 71,
+    "observed_ticks": 3633,
+    "onsets": [
+      8.65792619782637,
+      173.0,
+      274.0
+    ],
+    "seconds": 600,
+    "seed": 4003,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 20,
+    "id": "stress-004",
+    "observed_publisher_drops": 853,
+    "observed_sequence_gap_messages": 18,
+    "observed_ticks": 3269,
+    "onsets": [
+      118.84331788475878,
+      249.0,
+      449.0,
+      501.15314588185123,
+      532.0
+    ],
+    "seconds": 600,
+    "seed": 4004,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 16,
+    "id": "stress-005",
+    "observed_publisher_drops": 836,
+    "observed_sequence_gap_messages": 30,
+    "observed_ticks": 3447,
+    "onsets": [
+      28.60670047500625,
+      64.87415648103779,
+      160.475365725309,
+      240.2194985218899,
+      330.2487391212859,
+      425.0,
+      475.86629134791514,
+      533.0
+    ],
+    "seconds": 600,
+    "seed": 4005,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 10,
+    "id": "stress-006",
+    "observed_publisher_drops": 1506,
+    "observed_sequence_gap_messages": 43,
+    "observed_ticks": 3637,
+    "onsets": [
+      10.85008066162155,
+      140.0,
+      360.0,
+      424.4939701087614,
+      461.749590110962,
+      522.0
+    ],
+    "seconds": 600,
+    "seed": 4006,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 7,
+    "id": "stress-007",
+    "observed_publisher_drops": 1894,
+    "observed_sequence_gap_messages": 24,
+    "observed_ticks": 2960,
+    "onsets": [
+      72.0,
+      372.0,
+      460.12439044087284
+    ],
+    "seconds": 600,
+    "seed": 4007,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 16,
+    "id": "stress-008",
+    "observed_publisher_drops": 1650,
+    "observed_sequence_gap_messages": 24,
+    "observed_ticks": 3744,
+    "onsets": [
+      34.73925509025146,
+      230.0,
+      450.0
+    ],
+    "seconds": 600,
+    "seed": 4008,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 24,
+    "id": "stress-009",
+    "observed_publisher_drops": 803,
+    "observed_sequence_gap_messages": 18,
+    "observed_ticks": 3218,
+    "onsets": [
+      84.0,
+      263.4289828462032,
+      329.0,
+      447.3945041172946,
+      523.0,
+      597.0
+    ],
+    "seconds": 600,
+    "seed": 4009,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 12,
+    "id": "stress-010",
+    "observed_publisher_drops": 1620,
+    "observed_sequence_gap_messages": 81,
+    "observed_ticks": 3563,
+    "onsets": [
+      60.0,
+      173.15732779843424,
+      222.0,
+      499.0,
+      570.1976875213101
+    ],
+    "seconds": 600,
+    "seed": 4010,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 11,
+    "id": "stress-011",
+    "observed_publisher_drops": 1318,
+    "observed_sequence_gap_messages": 36,
+    "observed_ticks": 2946,
+    "onsets": [
+      9.0,
+      199.29264121062602,
+      241.8039959914458
+    ],
+    "seconds": 600,
+    "seed": 4011,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 1,
+    "id": "stress-012",
+    "observed_publisher_drops": 1648,
+    "observed_sequence_gap_messages": 82,
+    "observed_ticks": 2902,
+    "onsets": [
+      5.475066307422367,
+      59.0,
+      277.8159355052326,
+      369.13319011946703
+    ],
+    "seconds": 600,
+    "seed": 4012,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 26,
+    "id": "stress-013",
+    "observed_publisher_drops": 429,
+    "observed_sequence_gap_messages": 9,
+    "observed_ticks": 3359,
+    "onsets": [
+      9.0,
+      126.0,
+      257.61676186755335,
+      414.0,
+      538.3486610570781
+    ],
+    "seconds": 600,
+    "seed": 4013,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 6,
+    "id": "stress-014",
+    "observed_publisher_drops": 1347,
+    "observed_sequence_gap_messages": 48,
+    "observed_ticks": 3660,
+    "onsets": [
+      25.0,
+      91.58050456677208,
+      179.0,
+      239.0,
+      407.0,
+      473.0,
+      518.368030313409
+    ],
+    "seconds": 600,
+    "seed": 4014,
+    "split": "stress"
+  },
+  {
+    "eligible_decisions": 25,
+    "id": "stress-015",
+    "observed_publisher_drops": 525,
+    "observed_sequence_gap_messages": 7,
+    "observed_ticks": 3417,
+    "onsets": [
+      131.27452491667577,
+      181.57678680623926,
+      296.0,
+      343.0,
+      482.0,
+      593.1601183079811
+    ],
+    "seconds": 600,
+    "seed": 4015,
+    "split": "stress"
+  }
+]

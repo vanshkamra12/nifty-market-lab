@@ -51,6 +51,8 @@ def _tick_issue(body: dict) -> str | None:
         value = body.get(key)
         if value is not None and not _finite_number(value, positive=key in ("bid", "ask", "ltp")):
             return f"invalid_{key}"
+        if key in ("bid_qty", "ask_qty") and value is not None and value < 0:
+            return f"invalid_{key}"
     return None
 
 
@@ -113,7 +115,7 @@ class FramePump:
                 received_monotonic: float) -> ObservedFrame:
         try:
             body = json.loads(line)
-        except (ValueError, UnicodeDecodeError) as exc:
+        except (ValueError, UnicodeDecodeError, RecursionError) as exc:
             raise StreamProtocolError("invalid JSON") from exc
         if not isinstance(body, dict):
             raise StreamProtocolError("frame must be an object")

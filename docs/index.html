@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Vansh Kamra's NIFTY market-data engineering and quantitative research showcase. Explore a synthetic streaming desk and options payoff lab."
+      content="Vansh Kamra's NIFTY market-data engineering and synthetic ML evaluation showcase. Explore a synthetic streaming desk, an options payoff lab and a frozen stream-risk ML experiment."
     />
     <meta name="theme-color" content="#152c2b" />
     <title>NIFTY Market Lab · Vansh Kamra</title>
@@ -19,6 +19,7 @@
       >
       <nav aria-label="Main navigation">
         <a href="#workspace">Workspace</a
+        ><a href="#ml-lab">ML lab</a
         ><a href="#architecture">Architecture</a
         ><a href="#research">Research</a>
       </nav>
@@ -40,9 +41,7 @@
     <main>
       <section class="hero">
         <div>
-          <p class="eyebrow">
-            FINANCIAL DATA ENGINEERING / QUANTITATIVE RESEARCH
-          </p>
+          <p class="eyebrow">FINANCIAL DATA ENGINEERING / APPLIED ML</p>
           <h1>Market data.<br /><em>With the evidence attached.</em></h1>
           <p class="hero-copy">
             A synthetic workbench for Indian index options. Inspect the stream,
@@ -157,10 +156,16 @@
               <option value="missing">Missing ask</option>
               <option value="crossed">Crossed quote</option>
               <option value="stale">Stale quote</option>
-              <option value="gap">Sequence gap</option>
-              <option value="drop">Publisher ring drop</option>
-              <option value="reconnect">Reconnect / new epoch</option>
+              <option value="clock">Unknown local clock</option>
             </select>
+            <div class="stream-actions" aria-label="Repeatable stream events">
+              <button id="inject-gap" type="button">Inject gap</button
+              ><button id="inject-drop" type="button">Inject drops</button
+              ><button id="reconnect" type="button">Reconnect</button
+              ><button id="resume-epoch" type="button" hidden>
+                Receive fresh quotes
+              </button>
+            </div>
             <div class="health-counts">
               <div><span id="gap-count">0</span><small>Gap width</small></div>
               <div><span id="drop-count">0</span><small>Ring drops</small></div>
@@ -215,6 +220,31 @@
             >
           </div>
         </section>
+        <section
+          class="panel observation-panel"
+          aria-label="ATM call decision inspector"
+        >
+          <div class="panel-heading">
+            <h3>Why this observation?</h3>
+            <span class="tag">ATM CALL · LOCAL CHECKS</span>
+          </div>
+          <div class="observation-grid">
+            <div><small>BID</small><strong id="observation-bid">—</strong></div>
+            <div><small>ASK</small><strong id="observation-ask">—</strong></div>
+            <div>
+              <small>LOCAL AGE</small><strong id="observation-age">—</strong>
+            </div>
+            <div>
+              <small>COMPUTED MID</small><strong id="observation-mid">—</strong>
+            </div>
+            <div>
+              <small>STATE</small><strong id="observation-state">—</strong>
+            </div>
+          </div>
+          <p id="observation-reason" class="observation-reason" role="status">
+            Local checks only.
+          </p>
+        </section>
         <section class="journal panel">
           <div class="panel-heading">
             <h3>Observation journal</h3>
@@ -222,6 +252,109 @@
           </div>
           <div id="journal" aria-label="Recent operational observations"></div>
         </section>
+      </section>
+      <section id="ml-lab" class="ml-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">APPLIED ML / EXPERIMENT 01</p>
+            <h2>Train a model.<br />Then question what it learned.</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/blob/main/docs/model-card.md"
+            >Read the model card ↗</a
+          >
+        </div>
+        <div class="ml-intro">
+          <div>
+            <span class="tag"
+              >SYNTHETIC TELEMETRY · NOT MARKET FORECASTING</span
+            >
+            <p>
+              Can past observations predict a new stream disruption in the next
+              30 seconds? A frozen experiment compares a small neural network,
+              logistic regression, simple baselines and a shuffled-label
+              control.
+            </p>
+            <p id="ml-accounting">Loading the versioned experiment report…</p>
+          </div>
+          <div class="ml-design">
+            <small>THE INFORMATION BOUNDARY</small
+            ><strong>Past-only features → future onset</strong
+            ><span
+              >48 training / 16 validation / 16 test / 16 stress sessions</span
+            ><span
+              >Training-only preprocessing · validation-only thresholds</span
+            >
+          </div>
+        </div>
+        <div class="panel ml-results-panel">
+          <div class="panel-heading">
+            <h3>Held-out evaluation</h3>
+            <label for="ml-split"
+              >Evaluation partition
+              <select id="ml-split">
+                <option value="test">Ordinary holdout</option>
+                <option value="stress">Prescribed stress</option>
+              </select></label
+            >
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Synthetic classifier evaluation with whole-session bootstrap
+                uncertainty
+              </caption>
+              <thead>
+                <tr>
+                  <th>Model / control</th>
+                  <th>AP ↑ [95% interval]</th>
+                  <th>Brier ↓</th>
+                  <th>Onset recall</th>
+                  <th>False alerts / hour</th>
+                </tr>
+              </thead>
+              <tbody id="ml-table"></tbody>
+            </table>
+          </div>
+          <p id="ml-status" class="ml-report-status" role="status">
+            Report loading.
+          </p>
+        </div>
+        <div class="ml-lessons">
+          <article>
+            <h3>A larger model did not win.</h3>
+            <p>
+              The MLP did not beat the simple rule or logistic model on
+              ordinary-holdout AP. Constant prevalence had the lowest Brier
+              score. Ranking and calibration answer different questions.
+            </p>
+          </article>
+          <article>
+            <h3>The stress test stays in the report.</h3>
+            <p>
+              The age rule exceeded its validation false-alert budget under
+              stress. The shuffled-label control also showed apparent stress
+              ranking skill. Broad intervals and simulator dependence limit
+              every conclusion.
+            </p>
+          </article>
+        </div>
+        <div class="ml-links">
+          <a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/blob/main/docs/ml-method.md"
+            >Frozen method ↗</a
+          ><a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/tree/main/experiments/stream-risk-v1"
+            >Data, predictions & weights ↗</a
+          ><a
+            class="text-link"
+            href="https://github.com/vanshkamra12/nifty-market-lab/blob/main/docs/resume.md"
+            >Project walkthrough ↗</a
+          >
+        </div>
       </section>
       <section id="payoff" class="payoff-section">
         <div class="section-heading">
@@ -345,7 +478,8 @@
             <h3>Bounded stream reader</h3>
             <p>
               Incremental JSON frames, a HELLO handshake and explicit connection
-              epochs. Real decoder extracted from the original platform.
+              epochs. Decoder derived from the original platform, with
+              documented public hardening.
             </p>
             <code>marketlab/reader.py</code>
           </article>
@@ -436,10 +570,11 @@ python -m marketlab --steps 12</code></pre>
       <a href="https://github.com/vanshkamra12/nifty-market-lab"
         >Source, methods & limitations ↗</a
       ><small
-        >Educational portfolio. Synthetic demo. No investment advice, trained ML
-        model or automated trading claim.</small
+        >Educational portfolio. Synthetic demo. Synthetic operational ML only.
+        No market forecast, investment advice or automated trading claim.</small
       >
     </footer>
     <script type="module" src="app.mjs"></script>
+    <script type="module" src="ml-view.mjs"></script>
   </body>
 </html>
