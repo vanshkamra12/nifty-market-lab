@@ -33,7 +33,7 @@ The browser preserves the distinction between sequence gaps and publisher ring d
 - Browser chart: latest 180 points.
 - Browser journal: latest six entries.
 - CLI: bounded `--steps` argument; records are accumulated up to that explicit cap before printing.
-- No persistent browser storage, external scripts, analytics or network data requests.
+- No persistent browser storage, external scripts, analytics or live market requests. A same-origin request loads the committed synthetic ML report.
 
 ## The larger private platform
 
@@ -47,3 +47,7 @@ The public decoder now normalises JSON recursion faults to `StreamProtocolError`
 ### Hosting
 
 GitHub Pages deploys the `main` branch's `/docs` directory. Local serving requires `.mjs` to be delivered as JavaScript; if a custom OS MIME mapping interferes, correct that server mapping. No build step or server-side runtime is required for the hosted site.
+
+## Offline synthetic ML path
+
+The public stochastic telemetry simulator routes tick/statistics frames through `FramePump`, extracts past-only observable features, and compares fixed logistic/MLP classifiers to baselines. Complete sessions define train/validation/test/stress partitions before windows are constructed. Weights and preprocessing are JSON, never pickle. The browser displays a versioned report; it does not perform real-time model inference. [Frozen method](ml-method.md) · [Model card](model-card.md).

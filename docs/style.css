@@ -99,6 +99,11 @@ button:hover {
 .topbar nav a:hover {
   color: var(--green);
 }
+/* four nav links: keep each on one line, tighten below 900px, hide below 760px like the phone layout */
+.topbar nav a,
+.source-link {
+  white-space: nowrap;
+}
 .source-link {
   font-weight: 600;
   font-size: 13px;
@@ -310,7 +315,7 @@ pre {
   padding: 4px 7px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  color: #707b73;
+  color: var(--muted);
   white-space: nowrap;
 }
 .chart-meta {
@@ -819,6 +824,9 @@ footer small {
   .topbar {
     padding: 0 25px;
   }
+  .topbar nav {
+    gap: 18px;
+  }
   .disclosure {
     padding: 10px 25px;
   }
@@ -873,6 +881,11 @@ footer small {
   td,
   th {
     padding: 10px 13px;
+  }
+}
+@media (max-width: 760px) {
+  .topbar nav {
+    display: none;
   }
 }
 @media (max-width: 620px) {
@@ -1154,5 +1167,128 @@ footer small {
   }
   .chart-legend {
     flex-wrap: wrap;
+  }
+}
+
+.ml-section {
+  padding-top: 55px;
+  scroll-margin-top: 20px;
+}
+.ml-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  margin-bottom: 22px;
+}
+.ml-intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ml-design {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border-left: 2px solid #adc5ac;
+  padding: 12px 0 12px 24px;
+}
+.ml-design small {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.ml-design strong {
+  font-size: 19px;
+  font-weight: 500;
+}
+.ml-design span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ml-results-panel label {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ml-results-panel select {
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #f5f7f1;
+  color: var(--ink);
+}
+.ml-results-panel td:first-child,
+.ml-results-panel th:first-child {
+  text-align: left;
+}
+.ml-results-panel th:nth-child(3),
+.ml-results-panel td:nth-child(3) {
+  text-align: right;
+}
+.ml-report-status {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+.ml-lessons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 22px 0;
+}
+.ml-lessons p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.ml-lessons h3 {
+  font-size: 15px;
+}
+.ml-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+.budget-exceeded {
+  color: #9b3d20;
+}
+.ml-results-panel table {
+  min-width: 680px;
+}
+@media (max-width: 620px) {
+  /* minmax(0, 1fr): a long unbroken label must not widen the page past a 320px screen */
+  .ml-intro,
+  .ml-lessons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .ml-intro .tag {
+    display: inline-block;
+    white-space: normal;
+  }
+  .ml-section {
+    padding-top: 40px;
+  }
+  .ml-design {
+    padding-left: 16px;
+  }
+  .ml-design strong {
+    font-size: 17px;
+  }
+  .ml-links {
+    gap: 12px 20px;
+  }
+  .ml-results-panel .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .ml-report-status {
+    padding: 12px 16px;
   }
 }

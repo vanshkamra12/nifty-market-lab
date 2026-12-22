@@ -32,7 +32,7 @@ These are summaries of previously recorded private-project studies, not new expe
 
 ## From research platform to ML
 
-There is no trained predictive model in this repository. A later ML project would need a specific target, timestamp-correct features, training/validation separation, leakage tests, realistic baselines, dated costs and prospective evaluation. Collecting a stream is infrastructure for that work, not proof that a model or edge already exists.
+The separate public [synthetic ML experiment](model-card.md) implements a future operational-disruption target, past-only features, session-level partitions, training-only preprocessing, baselines and stress evaluation. It does not extend or rerun the historical market studies. Real market forecasting would still need licensed data, dated costs and prospective validation; this simulator does not supply those.
 
 ## What is reproducible here
 

@@ -5,13 +5,14 @@
 - Python incremental frame decoder, deterministic synthetic replay and quote checks.
 - Selected Black–76 model price helpers.
 - Static browser simulation, explicit injected faults and before-cost payoff diagrams.
-- Synthetic automated tests and CI.
+- Synthetic automated tests, real-browser and installed-wheel CI.
+- A reproducible synthetic operational ML experiment, transparent weights and retained evaluation failures.
 
 ## What does not run
 
 - No live or historical market feed is served by this repository.
 - No broker login, order placement, automatic paper trading, live news adapter or cloud backup connection exists here.
-- No trained AI/ML model, forecast, alpha score or validated strategy exists here.
+- Trained logistic/MLP models exist only in the offline synthetic telemetry experiment. No model predicts market prices, issues trading signals or demonstrates real-world monitoring validity.
 - Private study data and full numerical artifacts are not publicly reproducible from this export.
 
 ## Financial assumptions

@@ -10,6 +10,14 @@ test.beforeEach(async ({ page }) => {
     if (response.status() >= 400)
       errors.push(`${response.status()} ${response.url()}`);
   });
+  await page.route("**/*", async (route) => {
+    if (new URL(route.request().url()).origin !== "http://localhost:8765") {
+      errors.push(`Unexpected external request: ${route.request().url()}`);
+      await route.abort();
+    } else {
+      await route.continue();
+    }
+  });
   // The app's one-second timer advances only when the test advances it.
   await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.clock.pauseAt(new Date("2026-01-01T00:00:10Z"));
@@ -125,10 +133,39 @@ test("premium input changes both payoff paths and displayed bounds", async ({ pa
   await expect(page.locator("#bear-path")).not.toHaveAttribute("d", beforeBear);
 });
 
+test("ML evaluation renders the versioned report for holdout and stress", async ({ page }) => {
+  await expect(page.locator("#ml-lab")).toBeVisible();
+  await expect(page.locator("#ml-table tr")).toHaveCount(5);
+  await expect(page.locator("#ml-table tr td:first-child")).toHaveText([
+    "Training prevalence", "Fixed age rule", "Logistic regression",
+    "MLP · 32 / 16 units", "Shuffled-label control",
+  ]);
+  await expect(page.locator("#ml-split")).toHaveValue("test");
+  await expect(page.locator("#ml-status")).toContainText(
+    "380 eligible decisions in 16 independent synthetic sessions; positive prevalence 0.421.",
+  );
+  const mlp = page.locator("#ml-table tr").filter({ hasText: "MLP · 32 / 16 units" });
+  await expect(mlp).toBeVisible();
+  // These displayed values come from the committed canonical report.
+  await expect(mlp.locator("td")).toHaveText([
+    "MLP · 32 / 16 units", "0.450 [0.363, 0.561]", "0.287", "0.206", "5.625",
+  ]);
+  await page.locator("#ml-split").selectOption("stress");
+  await expect(page.locator("#ml-table tr")).toHaveCount(5);
+  await expect(page.locator("#ml-status")).toContainText(
+    "238 eligible decisions in 16 independent synthetic sessions; positive prevalence 0.580.",
+  );
+  await expect(mlp.locator("td")).toHaveText([
+    "MLP · 32 / 16 units", "0.652 [0.551, 0.782]", "0.283", "0.356", "2.250",
+  ]);
+  await expect(page.locator("#ml-status")).not.toContainText(/unavailable|loading/i);
+});
+
 for (const width of [320, 390]) {
   test(`mobile ${width}px keeps page content within the viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await expect(page.locator("#observation-state")).toBeVisible();
+    await expect(page.locator("#ml-table tr")).toHaveCount(5);   // the ML report is loaded before measuring
     await page.locator("#scenario").selectOption("missing");
     await page.locator("#reconnect").click();
     await page.locator("#resume-epoch").click();

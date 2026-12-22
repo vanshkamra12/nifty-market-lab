@@ -52,10 +52,7 @@ function reset() {
     "HELLO",
     "New simulated publisher epoch. Browser simulation is separate from the Python decoder.",
   );
-  log(
-    "BOUNDARY",
-    "No order engine, fills, performance forecast or ML prediction.",
-  );
+  log("BOUNDARY", "No order engine, fills or market forecast.");
   render();
 }
 function chart() {
