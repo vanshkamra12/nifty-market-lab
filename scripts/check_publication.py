@@ -16,6 +16,7 @@ MAX_BYTES = 5_000_000
 MAX_EXPANDED = 20_000_000
 ALLOWED = {'.py', '.md', '.json', '.toml', '.html', '.mjs', '.css', '.svg', '.yml', '.jpg', '.png'}
 NAMES = {'.gitignore', '.nojekyll', 'LICENSE'}
+PATHS = {'experiments/stream-risk-v1/requirements.txt'}   # allowed by exact path, like COMPRESSED
 COMPRESSED = {'experiments/stream-risk-v1/dataset.csv.gz', 'experiments/stream-risk-v1/predictions.csv.gz'}
 RULES = {
     'private-key': re.compile(r'-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----'),
@@ -57,7 +58,7 @@ def scan(root: Path) -> tuple[int, list[tuple[str, str]]]:
         if path.stat().st_size > MAX_BYTES:
             issues.append((relative, 'oversize-file'))
             continue
-        if relative not in COMPRESSED and path.suffix not in ALLOWED and path.name not in NAMES:
+        if relative not in COMPRESSED | PATHS and path.suffix not in ALLOWED and path.name not in NAMES:
             issues.append((relative, 'unexpected-file-type'))
         if path.suffix in {'.png', '.jpg'}:
             continue  # screenshots require separate visual inspection

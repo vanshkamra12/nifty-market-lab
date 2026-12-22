@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "dataset.csv.gz": "93f57cf81aab1f8509445191833f73d992862173ba4404b0dd879caf7b3d729e",
+    "environment.json": "d68f6de3bc71be8d9f7558e73e346bb93065da5a21f2db16f0ba475d0f617b2b",
+    "models.json": "a6871b7b88a08335c5bee8425ab91f7e7501e8547fb1cb806f0ff3c9deb5fb86",
+    "predictions.csv.gz": "aa7c767905dd188f18c1cdbe534026e91cc7ede97c3d881b896e15282d51aec0",
+    "results.json": "3c1bd5a0426d5acc55794ec707bc789bdbabcf52760d6237f60c0a974e04bea9",
+    "sessions.json": "a434ae4194f48a0bbc3f28dfc8fc63afd425c1b7cddf1b439c88ac11b5df0e3d"
+  },
+  "browser_summary": {
+    "path": "docs/ml-results.json",
+    "sha256": "3c1bd5a0426d5acc55794ec707bc789bdbabcf52760d6237f60c0a974e04bea9"
+  },
+  "source_sha256": {
+    "docs/ml-method.md": "f32c3ffb3b515acbe5025c4040dd67a0fc25ceb0320a7d90827526c582d6cece",
+    "marketlab/__init__.py": "d71d74076e528b729e19e20d008791f0e4c172bdd6bb22ac7e8a8a99c4996088",
+    "marketlab/__main__.py": "6b7cf6ef15ba38db58d5af4b986fd94123b2758a4033eaebedd86b915b6e5363",
+    "marketlab/ml_lab/__init__.py": "946579ad7a8bed8b87a467910fb27d5ee4cbdd70b7ee9081c32a0517c165ad9d",
+    "marketlab/ml_lab/__main__.py": "47483273b12c95d795af2b0ba92599af8ba3eed9c76f0e62bfcec13d3e997ccc",
+    "marketlab/ml_lab/data.py": "bad78cf12127a7887fd4420384bc75e7689e54dd1d6797742721f3370904e211",
+    "marketlab/ml_lab/evaluation.py": "1e4b1a8d7f452a365c8468488ffbde8effbe27316ab1c59d420bd6e5d4bb493c",
+    "marketlab/ml_lab/models.py": "b61f66547f37b7d4ba41a05bc7a3347990a630cf5e79d5df5048bde04d93d508",
+    "marketlab/payoff.py": "bddc4eee48b85980462cb869dd3828d8eb90171b459f7d426239f73bc98edd74",
+    "marketlab/pricing.py": "c5f3a63173f82ff2cf50a0371c737b1a9c16edb2fd6b8292f1502dff2d9bcdfd",
+    "marketlab/quality.py": "4d13f87613c1954de8065232fe13e6fcd9a6dcfc9e3e9bd672c072cc37df39b6",
+    "marketlab/reader.py": "5a155773bc4b3adf469981d321912a6f807fdf3bc65065685209ca740c664220",
+    "marketlab/scenarios.py": "e75490b63bb882c55135ddee21c3bbecd6374062d0682874a0c542b26a312684",
+    "marketlab/wire.py": "cf103627d3c5671dd2a3d752fcc64f8af46880d6074f2edbf4cea6c830830fdf",
+    "pyproject.toml": "bbae43a8a6a2360f4efc423b1b412ff9e888e918cc30b99e5ccdf08dd6fecf04",
+    "tests/test_ml_lab.py": "46a84d1be413b5ca8076120329e6d83af1052a23481626245b23efb6579edc4e"
+  },
+  "spec_sha256": "d5061fd81ff7617b898f9cde9cac40334d77572ef48cfe73e67ab6dbf750ea1c"
+}
